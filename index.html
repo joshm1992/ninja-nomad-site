@@ -35,6 +35,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;border:1.5px solid currentColor}
+.pt-body .btn.ghost,.mb-box .btn.ghost{color:var(--ind)}.pt-body .btn.ghost:hover,.mb-box .btn.ghost:hover{background:var(--bg)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 nav{position:sticky;top:0;z-index:5;background:var(--ind);color:#fff;padding:0 max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
@@ -616,6 +617,7 @@ body.portal .ic-btn{display:grid}
 .nm-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .nm-f i{display:block;font-style:normal;font-size:10px;color:var(--mute)}.nm-f span{display:block;border:1px solid var(--line);border-radius:5px;padding:3px 7px;min-height:22px}
 .nm-btn{background:var(--ind2);color:#fff;text-align:center;border-radius:6px;padding:6px;font-weight:600;margin-top:4px}
+.fwd-l{list-style:none;padding:0;margin:0;display:grid;gap:14px}.fwd-l li{position:relative;padding-left:30px}.fwd-l li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:7px;border-left:2.5px solid var(--ind);border-bottom:2.5px solid var(--ind);transform:rotate(-45deg)}.fwd-a{display:block;margin-top:8px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
 .nf-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;color:var(--ink);cursor:pointer}
 .np{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
 .np-top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
@@ -1799,7 +1801,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
         <div class="f-step" data-f="6" hidden>
           <h2>USPS Form 1583: setting up your Florida mail address</h2>
           <p>Sign and notarize USPS Form 1583 so we can legally receive and handle mail sent to you. We filled it in from the answers you gave us.</p>
-          <p>The address in Box 2 of the form ([Ninja Nomad mail center, Tampa Bay area, FL]) is where we receive and process your mail. It is not listed as your home address.</p>
+          <p>The mailbox address in Box 2 of the form (<b>[Your private mailbox · Ste ### PMB ####, Tampa, FL]</b>) is our mail processing center in central Tampa. It is not your residential address.</p>
           <p id="f-6ids">You’ll show two IDs during your session: a photo ID and a separate address ID.</p>
           <div class="f-sign"><span class="f-ybox" aria-hidden="true"></span><div><b>You’ll sign 3 times during your notary session.</b><br>Every place to sign is marked with a <b>yellow box</b> like this one. Scroll through every page, including the authorization pages after the form, and sign all 3 boxes before you end the session.</div></div>
           <p><b>Check every detail before you sign.</b><br>Make sure your name, addresses and ID details are right. If something is wrong, fix it in <a href="#portal" id="f-6set">Settings</a> and we’ll regenerate the form <b>before</b> you start. Regenerating cancels any notary session already open.</p>
@@ -1821,6 +1823,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
               <li><b>Enter your current U.S. home address</b> (or your home address abroad, if asked).<div class="nm"><div class="nm-bar"><b>Ninja Nomad</b><span>Secure online notary</span></div><div class="nm-body"><div class="nm-h">Your current U.S. home address</div><div class="nm-f"><i>Country</i><span>United States</span></div><div class="nm-f"><i>Street address</i><span></span></div><div class="nm-g3"><div class="nm-f"><i>City</i><span></span></div><div class="nm-f"><i>State</i><span></span></div><div class="nm-f"><i>ZIP code</i><span></span></div></div><div class="nm-btn">Continue</div></div></div></li>
               <li><b>Answer 5 multiple-choice questions</b> to confirm it’s you. You have 2 minutes and 2 tries. Then you meet the notary on video, show your IDs and sign the 3 yellow boxes.<div class="nm"><div class="nm-bar"><b>Ninja Nomad</b><span>Secure online notary</span></div><div class="nm-body"><div class="nm-h">Answer a few questions</div><p class="nm-p">5 multiple-choice questions · 2 minutes · 2 tries</p><div class="nm-btn">Start quiz</div></div></div></li>
             </ol>
+            <button type="button" class="btn ghost" id="f-opt" style="width:100%;max-width:360px;display:block;margin:18px auto 0">Session options</button>
           </div>
           <div id="f-walk-in" hidden>
             <h3 style="margin:18px 0 4px">How in-person notarizing works</h3>
@@ -1835,7 +1838,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
         <div class="f-step" data-f="7" hidden>
           <h2>You’re all set for now ✅</h2>
           <p id="f-donep">Your notary session is next. Once your signed Form 1583 comes back, we’ll unlock your Mail and My address pages.</p>
-          <button type="button" class="btn" id="f-todo">See my to-do list</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="f-fwd">Next: set up mail forwarding</button><button type="button" class="btn ghost" id="f-todo">See my to-do list</button></div>
         </div>
         <div class="ob-nav"><button type="button" class="btn ghost" id="f-back" hidden>Back</button><button type="button" class="btn" id="f-next">Continue</button></div>
         <p class="ob-err" id="f-err" role="alert"></p>
@@ -2014,6 +2017,41 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
             <div class="np-doc" id="npv-doc"></div>
             <div class="np-file"><span>📄 Form-1583-prefilled.pdf</span><button type="button" class="btn ghost" id="npv-pre">Preview document</button></div>
             <p class="note" id="npv-note" role="status" style="margin:6px 0 0"></p>
+          </div>
+        </div>
+      </div>
+      <div class="mb-back" id="nopt" hidden>
+        <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="nopt-h" style="max-width:460px;position:relative">
+          <button type="button" class="nf-x" id="nopt-x" aria-label="Close">×</button>
+          <h2 id="nopt-h" style="margin-top:0;text-align:center">Online notary session</h2>
+          <p>Your notary session is ready. Choose <b>Start session</b> to open it, or to pick up where you left off.</p>
+          <p><b>Picking up an unfinished session is free.</b> A new $25 charge applies only if you finish this session and then start a new notarization.</p>
+          <p class="mute" style="font-style:italic;font-size:.9em">The $25 per document is a pass-through charge from our online notary partner. We don’t keep any of it and can’t waive it. It’s there for members who find online more convenient. If you’re in the U.S., banks like TD Bank often have a notary public you can use for free.</p>
+          <div style="display:grid;gap:10px;margin-top:16px">
+            <button type="button" class="btn" id="nopt-go">Start session</button>
+            <button type="button" class="btn ghost" id="nopt-mail">Resend email</button>
+            <button type="button" class="btn ghost" id="nopt-regen">Regenerate form</button>
+            <button type="button" class="btn ghost" id="nopt-in">Use an in-person notary</button>
+          </div>
+          <p class="note" id="nopt-note" role="status" style="margin:8px 0 0"></p>
+        </div>
+      </div>
+      <div class="mb-back" id="fwd" hidden>
+        <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="fwd-h" style="max-width:560px;position:relative">
+          <button type="button" class="nf-x" id="fwd-x" aria-label="Close">×</button>
+          <p class="ob-n" style="margin:0 0 6px">Step 2 · After your Form 1583</p>
+          <h2 id="fwd-h" style="margin-top:0">Set up automatic mail forwarding</h2>
+          <p>Your Form 1583 doesn’t change where your mail goes. It only gives us permission to accept mail for you at your new addresses. To have mail sent to your old address rerouted to us automatically, ask USPS to forward it.</p>
+          <h3 style="margin:20px 0 8px">Changing your address with USPS</h3>
+          <ul class="fwd-l">
+            <li><b>Use the right address.</b> Forward your mail to your <b>private mailbox</b>, with its PMB number, not to your home address.<span class="fwd-a">[Your name]<br>[Mail center street], Ste ### PMB ####<br>Tampa, FL [ZIP]</span></li>
+            <li><b>Do it before you leave the U.S.</b> USPS checks your identity online with a small charge to a U.S. card. Sometimes it asks you to finish at a post office in person.</li>
+            <li><b>Submit it online.</b> <a href="https://moversguide.usps.com/mgo/move-combined-mobile" target="_blank" rel="noopener">Start your USPS change of address here</a>.</li>
+            <li><b>Be patient.</b> Forwarding can take 2 to 3 weeks to start. Meanwhile, update your address directly with banks and other senders, since USPS forwarding doesn’t last forever.</li>
+          </ul>
+          <div style="display:grid;gap:10px;margin-top:18px;max-width:360px;margin-inline:auto">
+            <button type="button" class="btn" id="fwd-ok">I’ve submitted my request</button>
+            <button type="button" class="btn ghost" id="fwd-back">Back</button>
           </div>
         </div>
       </div>
@@ -2623,7 +2661,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
 {const SHORT={todo:'To-do',mail:'Mail',address:'Address',vehicles:'Vehicles',family:'Family',docs:'Docs',settings:'Settings',help:'Help'};const NAV=[['todo','To-do',0],['mail','Mail',1],['address','My address',1],['vehicles','Vehicles',0],['family','Family and invites',0],['docs','Documents',0],['settings','Settings',0],['help','Help',0]];
  const ICO={todo:'M9 11l3 3 8-8 M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',mail:'M3 6h18v12H3z M3 7l9 6 9-6',address:'M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',vehicles:'M5 16h14v-4l-2-5H7l-2 5z M5 16v2 M19 16v2 M8 13h.01 M16 13h.01',family:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.5 3-6 7-6s7 2.5 7 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14c2.5.7 4 2.8 4 6',docs:'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 2v3 M12 19v3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M2 12h3 M19 12h3 M4.9 19.1L7 17 M17 7l2.1-2.1',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01'};
  $('pt-nav').innerHTML=NAV.map(([k,t,l],i)=>`<a href="#portal" data-k="${k}" title="${t}${l?' (after Form 1583)':''}" class="${i?'':'on'}${l?' lock':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg><span class="t">${t}</span><span class="ts" aria-hidden="true">${SHORT[k]}</span>${l?'<small>After 1583</small>':''}</a>`).join('');
- const CK=[['Notarize USPS Form 1583','Required',1],['Sign your membership agreement (and optional lease)','Required'],['Sign your Declaration of Domicile','Recommended'],['Get your Florida driver\'s license','Recommended'],['Register to vote in Florida','Optional, if eligible'],['Register your vehicles in Florida','Optional'],['Update your banks and cards','Recommended'],['Update your insurance','Recommended'],['File IRS Form 8822','Recommended'],['Cut ties with your former state','Recommended']];
+ const CK=[['Notarize USPS Form 1583','Required',1],['Set up USPS mail forwarding','Recommended'],['Sign your membership agreement (and optional lease)','Required'],['Sign your Declaration of Domicile','Recommended'],['Get your Florida driver\'s license','Recommended'],['Register to vote in Florida','Optional, if eligible'],['Register your vehicles in Florida','Optional'],['Update your banks and cards','Recommended'],['Update your insurance','Recommended'],['File IRS Form 8822','Recommended'],['Cut ties with your former state','Recommended']];
  $('pt-chk').innerHTML=CK.map(([t,n,c])=>`<li class="${c?'now':''}"><i></i><span>${t}<small>${n}</small></span></li>`).join('');
  const lg=document.querySelector('nav .logo').cloneNode(true);lg.removeAttribute('href');$('pt-logo').append(lg);
  const AID=['U.S. driver\'s license','Lease agreement (any country)','Mortgage or deed of trust (any country)','Vehicle registration card','Vehicle insurance policy','Home insurance policy','Voter registration card','None of these'];
@@ -2875,6 +2913,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  addEventListener('hashchange',()=>{if(location.hash!=='#portal')open(false)})}
 {const q=s=>document.querySelector(s);
  const TD=[['Notarize USPS Form 1583','Required','Lets us receive and scan your mail. Sign it in front of a notary, online or in person.','Continue Form 1583','f1583'],
+  ['Set up USPS mail forwarding','Recommended','Your Form 1583 lets us accept your mail, but it doesn\u2019t reroute it. Ask USPS to forward mail from your old address to your private mailbox.','See how','fwd'],
   ['Sign your membership agreement (and optional lease)','Required','Your membership agreement. If you added the optional residential lease, sign it here too. A lease is extra proof of address and can be your Form 1583 address ID.','Review and sign','lease'],
   ['Sign your Declaration of Domicile','Recommended','A sworn statement that Florida is your permanent home. We prepare it and you file it with the county clerk.','Start my declaration','dod'],
   ['Get your Florida driver\u2019s license','Recommended','New Florida residents switch their license at a tax collector\u2019s office. Bring your ID, Social Security number proof and two proofs of address.','See what to bring','dl'],
@@ -2889,10 +2928,10 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  const draw=()=>{$('td-list').innerHTML=TD.map(([t,tag,ds,btn],i)=>`<li id="td-${i}" class="${st[i].done?'done':''}"><input type="checkbox" aria-label="Mark \u201c${t}\u201d done"${st[i].done?' checked':''} data-i="${i}"><span class="tt">${t}<span class="tg${tag==='Required'?' req':''}">${tag}</span></span><p class="ds">${ds}</p><div class="ac"><button type="button" class="btn ghost" data-a="${i}">${btn}</button>${st[i].note?`<span class="mute" style="font-size:14px">${st[i].note}</span>`:''}</div></li>`).join('');
   const n=st.filter(x=>x.done).length;$('td-sum').textContent=`${n} of ${TD.length} done. Start with the required steps.`;
   document.querySelectorAll('#pt-chk li').forEach((li,i)=>li.classList.toggle('done',!!st[i]?.done))};
- window.tdSet=(i,note)=>{st[i].note=note;draw()};
+ window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
-  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
+  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
  $('pt-chk').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=[...li.parentNode.children].indexOf(li);window.ptGo('todo');$('pt-side').classList.remove('open');
   const c=$('td-'+i);c?.scrollIntoView?.({behavior:'smooth'});c?.classList.add('hl');setTimeout(()=>c?.classList.remove('hl'),1600)});
  $('f-review').addEventListener('click',()=>{$('f-notnote').textContent='Preview: your filled-in Form 1583 opens here.'});
@@ -2904,13 +2943,23 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   const ad=[v('f-a1')||v('ad-1')||'123 Example St',v('f-city')||v('ad-city')||'Springfield',v('f-st')||v('ad-st')||v('f-prov'),v('f-zip')||v('ad-zip')].filter(Boolean).join(', ');
   const ph=q('[name=f-photo]:checked')?.closest('label')?.textContent.trim()||'Passport';
   const ai=+(q('[name=f-addr]:checked')?.value??0),an=['U.S. driver\u2019s license','Lease','Mortgage or deed of trust','Vehicle registration','Vehicle insurance','Home insurance','Voter card'][ai]||'Ninja Nomad lease';
-  const B=[['1a. Date opened',new Date().toLocaleDateString('en-US')],['8a. Applicant name',nm],['2a. Mail address (CMRA)','[Ninja Nomad mail center]'],['8b. Photo ID number',v('f-idn')?'\u2022\u2022\u2022\u2022'+v('f-idn').slice(-3):'\u2022\u2022\u2022\u2022'],['2c. City, state','[Tampa Bay area], FL'],['8f. Photo ID type',ph],['3. Service type','Residential / personal'],['9. Address ID',an],['4a. Applicant',nm],['9b. Address on ID',ad],['4d. Phone',(v('me-cc')||'+1')+' '+(v('me-tel')?'\u2022\u2022\u2022 '+v('me-tel').slice(-4):'\u2022\u2022\u2022')],['7. Business (if any)',[...document.querySelectorAll('#f-bizlist .chip,#f-bizlist span')].map(x=>x.textContent).join(', ')||'None'],['13a. Applicant signature',''],['13b. Date','']];
+  const B=[['1a. Date opened',new Date().toLocaleDateString('en-US')],['8a. Applicant name',nm],['2a. Mail address (CMRA)','[Mail center street], Ste ### PMB ####'],['8b. Photo ID number',v('f-idn')?'\u2022\u2022\u2022\u2022'+v('f-idn').slice(-3):'\u2022\u2022\u2022\u2022'],['2c. City, state','Tampa, FL'],['8f. Photo ID type',ph],['3. Service type','Residential / personal'],['9. Address ID',an],['4a. Applicant',nm],['9b. Address on ID',ad],['4d. Phone',(v('me-cc')||'+1')+' '+(v('me-tel')?'\u2022\u2022\u2022 '+v('me-tel').slice(-4):'\u2022\u2022\u2022')],['7. Business (if any)',[...document.querySelectorAll('#f-bizlist .chip,#f-bizlist span')].map(x=>x.textContent).join(', ')||'None'],['13a. Applicant signature',''],['13b. Date','']];
   const d=$('npv-doc');d.textContent='';const h=document.createElement('div');h.className='hd';h.innerHTML='<span>USPS Form 1583</span><span>Application for Delivery of Mail Through Agent</span>';d.append(h);
   B.forEach(([l,t],k)=>{const b=document.createElement('div');b.className='bx'+(k>=B.length-2?' sg':'');const i=document.createElement('i');i.textContent=l;b.append(i,document.createTextNode(t));d.append(b)})};
  const npClose=()=>{$('npv').hidden=true;$('f-next').focus()};$('npv-x').addEventListener('click',npClose);$('npv').addEventListener('keydown',e=>{if(e.key==='Escape')npClose()});
  $('npv-pre').addEventListener('click',()=>{$('npv-note').textContent='Preview: the full prefilled PDF opens here.'});
  $('npv-go').addEventListener('click',()=>{$('npv').hidden=true;window.nfOK=true;$('f-next').click()});
  $('nfee-in').addEventListener('click',()=>{$('nfee').hidden=true;const r=document.querySelector('[name=f-not][value=person]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));$('f-walk-in').scrollIntoView?.({behavior:'smooth'})});
+ ['npv','nfee','nopt','fwd'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
+ {const md=(id,f)=>{const c=()=>{$(id).hidden=true;f?.focus?.()};$(id+'-x').addEventListener('click',c);$(id).addEventListener('click',e=>{if(e.target.id===id)c()});$(id).addEventListener('keydown',e=>{if(e.key==='Escape')c()});return c};
+  const noC=md('nopt');$('f-opt').addEventListener('click',()=>{$('nopt-note').textContent='';$('nopt').hidden=false;$('nopt-go').focus()});
+  $('nopt-go').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee').hidden=false;$('nfee-ok').focus()});
+  $('nopt-mail').addEventListener('click',()=>{$('nopt-note').textContent='Preview: we\u2019ve emailed your notary session link again.'});
+  $('nopt-regen').addEventListener('click',()=>{$('nopt-note').textContent='Preview: your Form 1583 is rebuilt from your latest Settings. Any open notary session is canceled.'});
+  $('nopt-in').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee-in').click()});
+  const fwC=md('fwd');window.fwdOpen=()=>{$('fwd').hidden=false;$('fwd-ok').focus()};
+  $('fwd-back').addEventListener('click',fwC);$('fwd-ok').addEventListener('click',()=>{fwC();window.tdDone?.(1);window.tdSet?.(1,'Request submitted. Forwarding can take 2 to 3 weeks.')});
+  $('f-fwd').addEventListener('click',()=>window.fwdOpen())}
  $('f-6set').addEventListener('click',e=>{e.preventDefault();window.ptGo?.('settings')});
  $('f-todo').addEventListener('click',()=>$('td-card').scrollIntoView?.({behavior:'smooth'}));
  draw();
