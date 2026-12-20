@@ -496,15 +496,22 @@ input:is([type=text],[type=email],[type=tel],[type=number],[type=date],[type=url
 body.portal>nav,body.portal main,body.portal #helpview,body.portal footer,body.portal #bn,body.portal #startview,body.portal #legalview,body.portal #obview{display:none!important}
 body.portal #ptview{display:grid}
 body.portal{padding-bottom:0!important}
-#ptview{min-height:100vh;grid-template-columns:260px minmax(0,1fr);background:var(--pale)}
+#ptview{min-height:100vh;grid-template-columns:280px minmax(0,1fr);background:var(--pale)}
 .pt-side{background:var(--ind);color:#fff;padding:20px 16px;display:flex;flex-direction:column;gap:18px}
 .pt-brand .logo{color:#fff}
-.pt-nav{display:grid;gap:2px}
+.pt-nav{display:grid;gap:2px;padding:0;position:static;background:none;z-index:auto}
+.pt-nav a .t{white-space:nowrap}
+.pt-nav a .ts{display:none}
+#ptview.mini .pt-nav a{flex-direction:column;gap:3px;min-height:56px;height:auto;padding:6px 0;width:60px!important}
+#ptview.mini .pt-nav a .ts{display:block;font-size:10.5px;line-height:1.1;font-weight:600}
+@media(max-width:860px){#ptview,#ptview.mini{grid-template-columns:72px minmax(0,1fr)!important}
+ .pt-side:not(.open) .pt-nav a{flex-direction:column;gap:3px;min-height:56px;padding:6px 0;width:62px!important}
+ .pt-side:not(.open) .pt-nav a .ts{display:block;font-size:10.5px;line-height:1.1;font-weight:600}}
 .pt-nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:#d6dbee;font-weight:500}
 .pt-nav a:hover{background:rgba(255,255,255,.08)}
 .pt-nav a.on{background:var(--red);color:#fff}
 .pt-nav a.lock{opacity:.45}
-.pt-nav a small{margin-left:auto;font-size:12px}
+.pt-nav a small{margin-left:auto;font-size:11px;white-space:nowrap;background:rgba(255,255,255,.1);border-radius:999px;padding:2px 8px}
 .pt-chk{border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
 .pt-chk h3{font-size:16px;margin:0 0 10px;color:#fff}
 .pt-chk ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
@@ -643,7 +650,7 @@ body.portal .ic-btn{display:grid}
 .pt-mini svg{transition:transform .2s}
 .pt-nav a svg{flex:none}
 #ptview{transition:grid-template-columns .2s}
-#ptview.mini{grid-template-columns:76px minmax(0,1fr)}
+#ptview.mini{grid-template-columns:84px minmax(0,1fr)}
 #ptview.mini .pt-side{padding:16px 10px;align-items:center}
 #ptview.mini .pt-head{flex-direction:column}
 #ptview.mini .pt-brand .logo{font-size:0;gap:0}
@@ -2605,9 +2612,9 @@ $('al-list').addEventListener('click',e=>{const b=e.target.closest('button[data-
 {const D=[['Upload your ID','A passport or driver\'s license with a photo, plus a second ID. Takes about 2 minutes.'],['Sign your membership agreement','We send it by email for e-signature, along with the optional lease if you added one. Your Florida address is ready the same day.'],['Notarize your USPS Form 1583','We prefill it. You sign it on a short video call with an online notary ($25 per document) or with any notary in person.'],['Start your Florida checklist','Driver\'s license, voter registration, Declaration of Domicile and cutting ties with your former state, step by step.']];
  $('done').innerHTML=D.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}
 $('done-go').addEventListener('click',()=>{location.hash='portal'});
-{const NAV=[['todo','To-do',0],['mail','Mail',1],['address','My address',1],['vehicles','Vehicles',0],['family','Family and invites',0],['docs','Documents',0],['settings','Settings',0],['help','Help',0]];
+{const SHORT={todo:'To-do',mail:'Mail',address:'Address',vehicles:'Vehicles',family:'Family',docs:'Docs',settings:'Settings',help:'Help'};const NAV=[['todo','To-do',0],['mail','Mail',1],['address','My address',1],['vehicles','Vehicles',0],['family','Family and invites',0],['docs','Documents',0],['settings','Settings',0],['help','Help',0]];
  const ICO={todo:'M9 11l3 3 8-8 M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',mail:'M3 6h18v12H3z M3 7l9 6 9-6',address:'M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',vehicles:'M5 16h14v-4l-2-5H7l-2 5z M5 16v2 M19 16v2 M8 13h.01 M16 13h.01',family:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.5 3-6 7-6s7 2.5 7 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14c2.5.7 4 2.8 4 6',docs:'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 2v3 M12 19v3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M2 12h3 M19 12h3 M4.9 19.1L7 17 M17 7l2.1-2.1',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01'};
- $('pt-nav').innerHTML=NAV.map(([k,t,l],i)=>`<a href="#portal" data-k="${k}" title="${t}${l?' (after Form 1583)':''}" class="${i?'':'on'}${l?' lock':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg><span class="t">${t}</span>${l?'<small>After Form 1583</small>':''}</a>`).join('');
+ $('pt-nav').innerHTML=NAV.map(([k,t,l],i)=>`<a href="#portal" data-k="${k}" title="${t}${l?' (after Form 1583)':''}" class="${i?'':'on'}${l?' lock':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg><span class="t">${t}</span><span class="ts" aria-hidden="true">${SHORT[k]}</span>${l?'<small>After 1583</small>':''}</a>`).join('');
  const CK=[['Notarize USPS Form 1583','Required',1],['Sign your membership agreement (and optional lease)','Required'],['Sign your Declaration of Domicile','Recommended'],['Get your Florida driver\'s license','Recommended'],['Register to vote in Florida','Optional, if eligible'],['Register your vehicles in Florida','Optional'],['Update your banks and cards','Recommended'],['Update your insurance','Recommended'],['File IRS Form 8822','Recommended'],['Cut ties with your former state','Recommended']];
  $('pt-chk').innerHTML=CK.map(([t,n,c])=>`<li class="${c?'now':''}"><i></i><span>${t}<small>${n}</small></span></li>`).join('');
  const lg=document.querySelector('nav .logo').cloneNode(true);lg.removeAttribute('href');$('pt-logo').append(lg);
