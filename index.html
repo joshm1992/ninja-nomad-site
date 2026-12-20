@@ -413,6 +413,7 @@ body.onboard{padding-bottom:0!important}
 .pay-refrow{display:flex;gap:10px}
 .pay-refrow input{flex:1}
 .pay-refrow .btn{min-height:48px;padding:0 18px;color:var(--ink)}
+[hidden]{display:none!important}
 .me{display:grid;gap:14px}
 .me label{font-weight:600}
 .me-tel{display:flex;gap:8px;align-items:stretch}
@@ -439,6 +440,11 @@ input:is([type=text],[type=email],[type=tel],[type=number],[type=date],[type=url
 .kid label{font-size:14px;font-weight:600;margin-bottom:4px}
 .kid input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .kid .free{grid-column:1/-1;font-size:14px;font-weight:600;margin:0}
+.bx{border-top:1px solid var(--line);padding-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto}
+.bx .bx-h{grid-column:1/-1;margin:0;font-weight:700;font-family:var(--hf)}
+.bx .bx-w2{grid-column:2/4}
+.bx select{min-height:48px}
+@media(max-width:600px){.bx{grid-template-columns:minmax(0,1fr) auto}.bx>div{grid-column:1/2}.bx .bx-w2{grid-column:1/2}}
 .kid button{min-height:48px;min-width:44px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;border-radius:10px}
 .kids-add{justify-self:start;margin-left:32px}
 .ob-opt:not(:has(#kids-yes:checked)) #kids-list,.ob-opt:not(:has(#kids-yes:checked)) #kids-add{display:none}
@@ -465,6 +471,7 @@ input:is([type=text],[type=email],[type=tel],[type=number],[type=date],[type=url
 .st-fl input{position:absolute;opacity:0}
 .st-fl .pl-tag{background:var(--red);color:#fff;align-self:flex-start}
 .st-fl .pl-tick{background:var(--red);color:#fff;align-self:flex-start;margin-top:auto}
+.ob-step[data-step="14"] .stc{grid-template-columns:minmax(0,1fr)!important;max-width:520px;margin-inline:auto}
 .st-tx{opacity:.7}
 .st-tx .pl-tag{align-self:flex-start}
 .st-tx ul.check li::before{background-color:#8790b3}
@@ -1657,8 +1664,9 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
               <div class="two"><div><label for="biz-city">City</label><input id="biz-city" type="text"></div><div><label for="biz-reg2">State or region</label><input id="biz-reg2" type="text"></div></div>
               <div class="two"><div><label for="biz-zip">ZIP or postal code</label><input id="biz-zip" type="text"></div><div><label for="biz-co">Country</label><select id="biz-co"></select></div></div>
             </div>
-            <button type="button" class="lnk" id="biz-more" style="justify-self:start">+ Add another business</button>
-            <p class="note" id="biz-morenote" hidden style="margin:0">You can add more businesses or trusts from your dashboard once you've joined. Each extra one is $15 a month and needs its own Form 1583 notarization.</p>
+            <div class="kids-f" id="bx-list" style="padding:0"></div>
+            <button type="button" class="lnk" id="biz-more" style="justify-self:start">+ Add another business, trust or estate ($15 a month)</button>
+            <p class="note" id="biz-morenote" hidden style="margin:0">That's the most you can add here. You can add more from your dashboard once you've joined.</p>
           </div>
         </div>
       </div>
@@ -1675,11 +1683,10 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
       <div class="ob-step ob-wide" data-step="14">
         <p class="ob-n">Step 14</p>
         <h1>Your home state: Florida</h1>
-        <p class="mute ob-sub">Ninja Nomad is Florida only, so we know its rules, forms and DMV process inside out. Here's how it compares with Texas, the other popular choice for people on the move.</p>
+        <p class="mute ob-sub">Ninja Nomad is Florida only, so we know its rules, forms and DMV process inside out. Here's what Florida gives you.</p>
         <div class="stc">
           <label class="st-card st-fl"><input type="radio" name="hs" id="hs-fl" value="FL" checked>
             <span class="pl-tag">Your state</span><h3>Florida</h3><ul class="check" id="st-fl"></ul><span class="pl-tick">Selected</span></label>
-          <div class="st-card st-tx" aria-label="Texas, for comparison only"><span class="pl-tag">For comparison</span><h3>Texas</h3><ul class="check" id="st-tx"></ul><p class="note" style="margin:12px 0 0">Ninja Nomad doesn't offer Texas addresses.</p></div>
         </div>
       </div>
       <div class="ob-step ob-wide" data-step="15">
@@ -2567,7 +2574,12 @@ const bizDraw=()=>{const nw=$('biz-new').checked;$('biz-reg').hidden=nw;$('biz-a
  n.className='ob-note'+(n.textContent?' on':'')+(n.textContent.startsWith('We can only')?' warn':'')};
 ['biz-new','biz-noaddr','biz-st'].forEach(i=>$(i).addEventListener('change',bizDraw));
 document.querySelectorAll('[name=biz-ra]').forEach(r=>r.addEventListener('change',bizDraw));bizDraw();
-$('biz-more').addEventListener('click',()=>{$('biz-morenote').hidden=false});
+let bxN=0;const BX_MAX=3,BX_T=['LLC','Corporation','Trust','Estate','Sole proprietorship','Partnership'];
+const bxAdd=()=>{const i=++bxN;$('bx-list').insertAdjacentHTML('beforeend',`<div class="kid bx" id="bx-${i}"><p class="bx-h">Additional business ${$('bx-list').children.length+1}</p><div><label for="bx-t${i}">Type</label><select id="bx-t${i}">${BX_T.map(t=>`<option>${t}</option>`).join('')}</select></div><div class="bx-w"><label for="bx-n${i}">Legal name</label><input id="bx-n${i}" type="text" autocomplete="off"></div><button type="button" data-b="${i}" aria-label="Remove this business">×</button><div><label for="bx-s${i}">State registered</label><select id="bx-s${i}"><option value="">Choose a state</option><option value="new">Not formed yet, will form in Florida</option>${STATES.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="bx-w2"><label for="bx-p${i}">What does it do?</label><input id="bx-p${i}" type="text" autocomplete="off" placeholder="e.g. Rental property"></div><p class="free">Additional business: $15 a month. It goes on your Form 1583 with you.</p></div>`);bxSync()};
+const bxSync=()=>{const n=$('bx-list').children.length;$('biz-more').hidden=n>=BX_MAX;$('biz-morenote').hidden=n<BX_MAX;[...$('bx-list').children].forEach((k,j)=>{k.querySelector('.bx-h').textContent='Additional business '+(j+2)})};
+$('biz-more').addEventListener('click',()=>{if($('bx-list').children.length<BX_MAX){bxAdd();$('bx-n'+bxN).focus()}});
+$('bx-list').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;$('bx-'+b.dataset.b).remove();bxSync()});
+const bxOk=()=>{for(const k of $('bx-list').children){const i=k.id.slice(3);if(!$('bx-n'+i).value.trim()||!$('bx-p'+i).value.trim())return 'Please add the legal name and what it does for each additional business.';if(!$('bx-s'+i).value)return 'Please choose where each additional business is registered.'}return ''};
 let alN=0;
 const alAdd=()=>{const i=++alN;$('al-list').insertAdjacentHTML('beforeend',`<div class="al" id="al-${i}"><label for="al-n${i}" class="sr">Other full name</label><input id="al-n${i}" type="text" autocomplete="off" placeholder="Full name, e.g. Alex Smith"><button type="button" data-l="${i}" aria-label="Remove this name">×</button></div>`)};
 alAdd();
@@ -2575,7 +2587,7 @@ $('al-add').addEventListener('click',()=>{alAdd();$('al-n'+alN).focus()});
 $('al-list').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;if($('al-list').children.length>1)$('al-'+b.dataset.l).remove();else $('al-n'+b.dataset.l).value=''});
 {const FL=['No state income tax','No capital gains tax','No estate or inheritance tax','Residency built on your address, driver\'s license and vehicle registration','Plenty of international airports','Best for travel to the East Coast, Europe and Latin America','Wide choice of ACA health plans','VIN check for car registration, done in person by a notary or officer in the U.S.','No minimum number of days you must spend there','6% state sales tax','No state payroll tax problems'];
  const TX=['No state income tax','No capital gains tax','No estate or inheritance tax','Residency built on your address, driver\'s license and vehicle registration','Plenty of international airports','Better for travel to the West Coast','Wide choice of ACA health plans','No yearly safety inspection for most personal vehicles','No minimum stay once you surrender an out-of-state license','6.25% state sales tax','No state payroll tax problems'];
- $('st-fl').innerHTML=FL.map(x=>`<li>${x}</li>`).join('');$('st-tx').innerHTML=TX.map(x=>`<li>${x}</li>`).join('')}
+ $('st-fl').innerHTML=FL.map(x=>`<li>${x}</li>`).join('')}
 {const W=[['nomad','Digital nomad','I move between countries and need a steady U.S. home base.'],['expat','Expat','I live and work in one country abroad but keep my U.S. ties.'],['moving','Moving abroad','I\'m leaving the U.S. and getting set up overseas.'],['retired','Retired abroad','I\'ve retired and spend most of the year outside the U.S.'],['rv','Full-time RVer or sailor','I live on the road or on the water, in the U.S. or beyond.']];
  $('who').innerHTML=W.map(([v,t,d],i)=>`<label class="who-c"><span class="who-h"><input type="radio" name="who" id="who-${v}" value="${v}"${i?'':' checked'}> ${t}</span><span class="who-d">${d}</span></label>`).join('')+`<div class="who-c"><label class="who-h" for="who-other"><input type="radio" name="who" id="who-other" value="other"> Other</label><label for="who-txt" class="sr">Describe yourself</label><input id="who-txt" type="text" placeholder="e.g. Dual citizen living in Spain"></div>`;
  $('who-txt').addEventListener('input',()=>{if($('who-txt').value.trim())$('who-other').checked=true})}
@@ -2905,7 +2917,8 @@ $('ob-form').addEventListener('submit',e=>{e.preventDefault();const a=obAns();
  if(obStep==9&&$('fw-other').checked&&(!$('fw-1').value.trim()||!$('fw-city').value.trim())){$('ob-err').textContent='Please fill in the street and city for your forwarding address.';return}
  if(obStep==12&&$('biz-yes').checked){if(!$('biz-name').value.trim()||!$('biz-purpose').value.trim()){$('ob-err').textContent="Please add the business's legal name and what it does.";return}
   if(!$('biz-new').checked&&!$('biz-st').value){$('ob-err').textContent='Please choose the state where the business is registered.';return}
-  if(!$('biz-noaddr').checked&&(!$('biz-a1').value.trim()||!$('biz-city').value.trim())){$('ob-err').textContent="Please add the business's street and city, or tick that it has no address.";return}}
+  if(!$('biz-noaddr').checked&&(!$('biz-a1').value.trim()||!$('biz-city').value.trim())){$('ob-err').textContent="Please add the business's street and city, or tick that it has no address.";return}
+  {const k=bxOk();if(k){$('ob-err').textContent=k;return}}}
  if(obStep==13){for(const e of $('al-list').querySelectorAll('input')){const v=e.value.trim();if(v&&v.split(/\s+/).length<2){$('ob-err').textContent='Please enter each name in full, with a first and last name.';return}}}
  if(obStep==15&&$('who-other').checked&&!$('who-txt').value.trim()){$('ob-err').textContent='Please tell us a little about your situation.';return}
  if(obStep==16){if(!document.querySelector('[name=goal]:checked')){$('ob-err').textContent='Please choose at least one.';return}
