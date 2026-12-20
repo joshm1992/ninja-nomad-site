@@ -1172,6 +1172,13 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
         <button class="btn" type="submit" id="sv-go">Continue</button>
         <p class="note" style="margin:0" id="sv-switch">Don't have an account? <button type="button" class="lnk" id="sv-sw">Sign up</button></p>
       </form>
+      <form id="sv-mfa" hidden novalidate style="display:grid;gap:10px">
+        <div class="sv-or">2-step login</div>
+        <label for="sv-code">Enter the 6-digit code from your authenticator app</label>
+        <input id="sv-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456">
+        <button class="btn" type="submit">Verify and continue</button>
+        <button type="button" class="lnk" id="sv-mfa-out" style="justify-self:start">Use a different account</button>
+      </form>
       <div id="sv-msg" role="status"></div>
       <p class="sv-legal">By signing up, you agree to our <a href="#legal-terms">Terms of Service</a> and <a href="#legal-privacy">Privacy Policy</a>.</p>
     </div>
@@ -1979,6 +1986,20 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <h3 class="st-h">Emergency contact</h3>
           <div><label for="st-ecn">Name</label><input id="st-ecn" type="text"></div>
           <div><label for="st-ect">Phone</label><div class="me-tel"><select id="st-ecc" aria-label="Country code"></select><input id="st-ect" type="tel" inputmode="tel"></div></div>
+          <h3 class="st-h">Sign-in security</h3>
+          <div id="st-mfa" style="display:grid;gap:10px">
+            <p style="margin:0"><b>2-step login</b> <span class="mute" id="st-mfa-state">(recommended)</span><br><span class="mute" style="font-size:14px">After your password or Google, you also type a 6-digit code from an app like Google Authenticator, Microsoft Authenticator or 1Password. It keeps your mail and ID documents safe even if someone gets your password.</span></p>
+            <button type="button" class="btn ghost" id="st-mfa-on" style="justify-self:start">Turn on 2-step login</button>
+            <div id="st-mfa-setup" hidden style="display:grid;gap:10px">
+              <p class="mute" style="margin:0">1. Open your authenticator app and scan this code. Can't scan? Type this key instead: <code id="st-mfa-secret" style="word-break:break-all"></code></p>
+              <img id="st-mfa-qr" alt="QR code for your authenticator app" width="180" height="180" style="background:#fff;padding:8px;border-radius:8px">
+              <label for="st-mfa-code">2. Enter the 6-digit code the app shows</label>
+              <input id="st-mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="max-width:180px">
+              <button type="button" class="btn" id="st-mfa-verify" style="justify-self:start">Verify and turn on</button>
+            </div>
+            <button type="button" class="lnk" id="st-mfa-off" hidden style="justify-self:start">Turn off 2-step login</button>
+            <p class="note" id="st-mfa-msg" role="status" style="margin:0"></p>
+          </div>
           <button type="button" class="btn" id="st-save">Save changes</button>
           <p class="note" id="st-msg" role="status" style="margin:0"></p>
         </div>
@@ -2061,6 +2082,13 @@ window.nnAuth=(()=>{
  const flag=v=>{try{v?localStorage.setItem('nn-after','1'):localStorage.removeItem('nn-after')}catch(e){}};
  const flagged=()=>{try{return localStorage.getItem('nn-after')==='1'}catch(e){return false}};
  const go=()=>{flag(false);location.hash='onboard'};
+ const after=async()=>{try{const{data}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+   if(data&&data.nextLevel==='aal2'&&data.currentLevel!=='aal2'){flag(false);if(location.hash!=='#start')location.hash='start';
+    setTimeout(()=>{const f=document.getElementById('sv-mfa');f.hidden=false;document.getElementById('sv-emailform').classList.remove('on');document.getElementById('sv-msg').style.display='none';document.getElementById('sv-code').focus()},50);return}}catch(e){}
+  go()};
+ const mfaVerify=async code=>{const{data:l}=await sb.auth.mfa.listFactors();const f=l&&l.totp&&l.totp.find(x=>x.status==='verified');
+   if(!f)return{error:{message:'No 2-step login found on this account.'}};
+   return sb.auth.mfa.challengeAndVerify({factorId:f.id,code})};
  const nice=e=>{const m=(e&&e.message)||'';
   if(/provider is not enabled|unsupported provider/i.test(m))return 'Google sign-in is coming very soon. Please continue with email for now.';
   if(/invalid login credentials/i.test(m))return 'That email and password don\u2019t match. Try again, or sign up if you\u2019re new.';
@@ -2070,7 +2098,7 @@ window.nnAuth=(()=>{
   if(/password/i.test(m))return m;
   return 'Something went wrong. Please try again.'};
  const down='Sign-in is unavailable right now. Please refresh the page and try again.';
- if(sb)sb.auth.onAuthStateChange((ev,s)=>{if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&(fromLink||flagged()))setTimeout(go,0)});
+ if(sb)sb.auth.onAuthStateChange((ev,s)=>{if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&(fromLink||flagged()))setTimeout(after,0)});
  return{
   client:sb,
   async google(){if(!sb)return say(down);
@@ -2088,8 +2116,18 @@ window.nnAuth=(()=>{
     return go()}
    say('Signing you in\u2026');
    const{error}=await sb.auth.signInWithPassword({email,password:pw});
-   if(error)return say(nice(error));go()},
-  async out(){if(sb)try{await sb.auth.signOut()}catch(e){}}
+   if(error)return say(nice(error));after()},
+  async out(){if(sb)try{await sb.auth.signOut()}catch(e){}},
+  async mfaLogin(code){if(!sb)return say(down);const{error}=await mfaVerify(code);
+   if(error)return say('That code didn\u2019t work. Check the app and try the newest code.');document.getElementById('sv-mfa').hidden=true;go()},
+  async mfaStatus(){if(!sb)return null;const{data:u}=await sb.auth.getUser();if(!u||!u.user)return null;
+   const{data}=await sb.auth.mfa.listFactors();return{on:!!(data&&data.totp&&data.totp.some(x=>x.status==='verified'))}},
+  async mfaEnroll(){const{data:l}=await sb.auth.mfa.listFactors();
+   for(const f of (l&&l.all||[]))if(f.factor_type==='totp'&&f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id});
+   return sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Ninja Nomad'})},
+  async mfaConfirm(factorId,code){return sb.auth.mfa.challengeAndVerify({factorId,code})},
+  async mfaOff(){const{data}=await sb.auth.mfa.listFactors();const f=data&&data.totp&&data.totp.find(x=>x.status==='verified');
+   if(!f)return{};return sb.auth.mfa.unenroll({factorId:f.id})}
  }})();
 </script>
 <script>
@@ -2754,6 +2792,29 @@ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElemen
 
 tsInit();setTerm(1);
 }
+</script>
+
+<style>#sv-mfa[hidden],#st-mfa-setup[hidden],#st-mfa-on[hidden],#st-mfa-off[hidden]{display:none!important}</style>
+<script>
+/* 2-step login (optional, recommended) */
+(()=>{const $=i=>document.getElementById(i);let fid=null;
+ const msg=t=>{$('st-mfa-msg').textContent=t};
+ const draw=async()=>{const s=await nnAuth.mfaStatus();
+  if(!s){$('st-mfa-state').textContent='(sign in to set this up)';$('st-mfa-on').hidden=true;$('st-mfa-off').hidden=true;return}
+  $('st-mfa-state').textContent=s.on?'is ON':'(recommended)';$('st-mfa-on').hidden=s.on;$('st-mfa-off').hidden=!s.on;$('st-mfa-setup').hidden=true};
+ $('st-mfa-on').addEventListener('click',async()=>{msg('');const{data,error}=await nnAuth.mfaEnroll();
+  if(error){msg('Could not start setup. Please try again.');return}
+  fid=data.id;$('st-mfa-qr').src=data.totp.qr_code;$('st-mfa-secret').textContent=data.totp.secret;$('st-mfa-setup').hidden=false;$('st-mfa-on').hidden=true;$('st-mfa-code').focus()});
+ $('st-mfa-verify').addEventListener('click',async()=>{const c=$('st-mfa-code').value.trim();if(!/^\d{6}$/.test(c)){msg('Please type the 6-digit code.');return}
+  const{error}=await nnAuth.mfaConfirm(fid,c);if(error){msg('That code didn\u2019t work. Try the newest code in the app.');return}
+  $('st-mfa-code').value='';msg('2-step login is on. Next time you sign in, we\u2019ll ask for a code.');draw()});
+ $('st-mfa-off').addEventListener('click',async()=>{const{error}=await nnAuth.mfaOff();
+  msg(error?'To turn this off, sign out and sign in again with your code first.':'2-step login is off.');draw()});
+ $('sv-mfa').addEventListener('submit',e=>{e.preventDefault();const c=$('sv-code').value.trim();if(!/^\d{6}$/.test(c)){$('sv-msg').style.display='block';$('sv-msg').textContent='Please type the 6-digit code.';return}$('sv-code').value='';nnAuth.mfaLogin(c)});
+ $('sv-mfa-out').addEventListener('click',async()=>{await nnAuth.out();$('sv-mfa').hidden=true});
+ addEventListener('hashchange',()=>{if(location.hash==='#portal')draw()});if(location.hash==='#portal')draw();
+ document.addEventListener('click',e=>{if(e.target.closest('#pt-nav a[data-k="settings"]'))draw()});
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
