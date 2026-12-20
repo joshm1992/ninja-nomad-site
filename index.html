@@ -293,6 +293,10 @@ body.onboard{padding-bottom:0!important}
 @media(prefers-reduced-motion:reduce){.ob-bar i{transition:none}}
 .ob-main{flex:1;display:flex;justify-content:center;padding:clamp(32px,6vw,72px) max(5vw,16px) 120px}
 #ob-form{width:100%;max-width:640px;display:block}
+.done-badge{display:flex;width:max-content;margin:0 auto 14px;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:color-mix(in srgb,var(--red) 12%,var(--bg));border:1.5px solid color-mix(in srgb,var(--red) 35%,transparent);color:var(--red);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;animation:dbPop .5s cubic-bezier(.2,1.4,.4,1) both}
+.db-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 18%,transparent)}
+@keyframes dbPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.done-badge{animation:none}}
 .ob-n{color:var(--red);font-weight:600;font-size:14px;margin:0 0 8px}
 .ob-step h1{font-size:clamp(26px,3.4vw,38px)}
 .ob-sub{margin-bottom:24px}
@@ -1708,7 +1712,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
         <div class="who hear" id="hear"></div>
       </div>
       <div class="ob-step ob-wide" data-step="18">
-        <p class="ob-n">You're in</p>
+        <p class="done-badge"><span class="db-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>You're in</p>
         <h1 id="done-h">Welcome to Ninja Nomad!</h1>
         <p class="mute ob-sub">Your sign-up is complete. Here's what happens next. Most members finish in a day or two.</p>
         <ol class="done" id="done"></ol>
@@ -2265,6 +2269,8 @@ window.nnAuth=(()=>{
 </script>
 <script>
 {
+const nameCase=v=>{v=String(v||'').replace(/\s+/g,' ').trim();if(!v)return v;const cap=t=>t.replace(/(^|[\s\-'’.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());return (v===v.toLowerCase()||v===v.toUpperCase())?cap(v.toLowerCase()):cap(v)};
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&/^(me-(first|mid|last)|adl-[fl]\d+|kid-[fl]\d+|al-n\d+|st-(first|last|mid))$/.test(t.id)){const n=nameCase(t.value);if(n!==t.value)t.value=n}},true);
 const numv=el=>{const v=parseInt(String(el.value).replace(/[^0-9]/g,''),10);return isNaN(v)?0:Math.min(v,99999999)};
 const numfmt=el=>{const v=numv(el),raw=String(el.value);if(raw.replace(/[^0-9]/g,'')===''){el.value='';return 0}const f=v.toLocaleString('en-US');if(el.value!==f){el.value=f;try{el.setSelectionRange(f.length,f.length)}catch(e){}}return v};
 const $=i=>document.getElementById(i);
@@ -2824,7 +2830,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  const info=k=>k==='f'?{n:'Founding member, yearly',amt:2159.88,per:'year',mo:12}:PL[k];
  const show=id=>{['bl-ov','bl-det','bl-upg','bl-wal','bl-his'].forEach(x=>$(x).hidden=x!==id);$('bl-msg').textContent=''};
  window.blDraw=()=>{const k=plan(),i=info(k),nx=new Date();nx.setMonth(nx.getMonth()+i.mo);
-  $('bl-hi').textContent='Hi, '+(($('me-first').value.trim()+' '+$('me-last').value.trim()).trim()||'member');
+  $('bl-hi').textContent='Hi, '+(nameCase($('me-first').value+' '+$('me-last').value)||'member');
   $('bl-cyc').textContent=i.n;$('bl-amt').textContent=`${money(i.amt)} due ${fmtD(nx)}`;$('bl-detdue').textContent=`${money(i.amt)} due ${fmtD(nx)}`;
   const nx2=new Date(nx);nx2.setMonth(nx2.getMonth()+i.mo);
   $('bl-lines').innerHTML=`<div class="bl-row"><span>Ninja Nomad Premium<small>${fmtD(nx)} \u2013 ${fmtD(nx2)}</small></span><span>${money(i.amt)}</span></div><div class="bl-row"><b>Total</b><b>${money(i.amt)}</b></div>`;
@@ -2903,7 +2909,7 @@ const obNote=()=>{const a=obAns(),n=$('d183-note');let t='',cls='';
  n.textContent=t;n.className='ob-note'+(t?' on':'')+(cls?' '+cls:'')};
 const obShow=()=>{document.querySelectorAll('.ob-step').forEach(s=>s.hidden=+s.dataset.step!==obStep);
  $('ob-n').textContent=`Step ${obStep}`;$('ob-fill').style.width=(obStep/OB_TOTAL*100)+'%';
- $('ob-back').hidden=obStep==1||obStep==OB_TOTAL;$('ob-next').textContent=obStep==OB_TOTAL-1?"Let's get started":'Continue';if(obStep==OB_TOTAL)$('done-h').textContent=`Welcome to Ninja Nomad${$('me-first').value.trim()?', '+$('me-first').value.trim():''}!`;$('ob-err').textContent='';$('ob-next').hidden=obStep==OB_TOTAL;obNote();citNote();payDraw();$('fw-prev').textContent=adText()||'Add your address in the previous step.';kidLast()};
+ $('ob-back').hidden=obStep==1||obStep==OB_TOTAL;$('ob-next').textContent=obStep==OB_TOTAL-1?"Let's get started":'Continue';if(obStep==OB_TOTAL)$('done-h').textContent=`Welcome to Ninja Nomad${$('me-first').value.trim()?', '+nameCase($('me-first').value):''}!`;$('ob-err').textContent='';$('ob-next').hidden=obStep==OB_TOTAL;obNote();citNote();payDraw();$('fw-prev').textContent=adText()||'Add your address in the previous step.';kidLast()};
 $('d183-state').addEventListener('change',()=>{if($('d183-state').value)$('d183-yes').checked=true;obNote()});
 document.querySelectorAll('[name=d183]').forEach(r=>r.addEventListener('change',obNote));
 $('ob-form').addEventListener('submit',e=>{e.preventDefault();const a=obAns();
