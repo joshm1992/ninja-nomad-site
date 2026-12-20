@@ -372,8 +372,36 @@ body.onboard{padding-bottom:0!important}
 .pay-k{color:#c9cfe4;margin:0}
 .pay-big{font-family:var(--hf);font-weight:900;font-size:clamp(38px,5vw,52px);line-height:1.05;margin:4px 0}
 .pay-sub{color:#c9cfe4;font-size:15px;margin:0 0 18px}
+.ao{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:780px;margin:0 auto}
+.ao-c{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;transition:border-color .15s,box-shadow .15s}
+.ao-c:has(.ao-h input:checked){border-color:var(--red);box-shadow:0 0 0 1.5px var(--red)}
+.ao-info{background:var(--pale);border-style:dashed}
+.ao-h{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin:0}
+.ao-h input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:1px 0 0}
+.ao-h>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;flex:1}
+.ao-t{font-weight:700;font-size:17px;font-family:var(--hf)}
+.ao-p{font-weight:700;color:var(--red);white-space:nowrap}
+.ao-d{color:var(--mute);font-size:14px;line-height:1.5;margin:0 0 0 34px}
+.ao-info .ao-d{margin-left:0}
+@media(max-width:600px){.ao-d{margin-left:0}}
+.ao-sub{display:none;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.ao-c:has(.ao-h input:checked) .ao-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ao-sub>p{grid-column:1/-1}
+@media(max-width:600px){.ao-c:has(.ao-h input:checked) .ao-sub{grid-template-columns:minmax(0,1fr)}}
+.ao-q{font-weight:700;font-size:14px;margin:0}
+.ao-r{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;margin:0;font-weight:400;font-size:14px}
+.ao-r:hover{border-color:var(--ind2)}
+.ao-r:has(input:checked){border-color:var(--red);background:var(--pale)}
+.ao-r input{accent-color:var(--red);width:18px;height:18px;flex:none;margin:0}
+.ao-r>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.ao-r small{color:var(--mute);font-size:12.5px}
+.ao-r>b{white-space:nowrap}
+.ao-n{font-size:12.5px;color:var(--mute);margin:0}
+.ao-warn{color:var(--red)}
 .pay-row{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.15);padding:12px 0;font-size:15px}
 .pay-d{color:#aab1cb;font-size:13px}
+.pay-row>b{flex:none;white-space:nowrap}
+.pay-row>span,.pay-row>label{min-width:0}
 .pay-tot{font-size:17px}
 .pay-go{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:22px}
 .pay-ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer;margin-bottom:16px}
@@ -1457,6 +1485,55 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
       </div>
       <div class="ob-step ob-wide" data-step="5">
         <p class="ob-n">Step 5</p>
+        <h1>Want any add-ons?</h1>
+        <p class="mute ob-sub">Every add-on is optional. Pick anything that fits how you live and travel, or skip this step. You can also add them later.</p>
+        <div class="ao">
+          <div class="ao-c">
+            <label class="ao-h"><input type="checkbox" id="ao-ip"><span><span class="ao-t">Dedicated residential IP</span><span class="ao-p">$25/mo</span></span></label>
+            <p class="ao-d">A private Florida home internet connection that’s yours alone. Residential, not datacenter, and the same IP every time, so banks see a steady login location.</p>
+          </div>
+          <div class="ao-c">
+            <label class="ao-h"><input type="checkbox" id="ao-rt"><span><span class="ao-t">Configured travel router</span><span class="ao-p">$50 setup + router</span></span></label>
+            <p class="ao-d">We connect it to your residential IP, test it and ship it. Plug in anywhere and the devices you choose are on Florida internet.</p>
+            <div class="ao-sub" role="radiogroup" aria-labelledby="ao-rtq">
+              <p class="ao-q" id="ao-rtq">Which router would you like?</p>
+              <label class="ao-r"><input type="radio" name="ao-rtm" value="slate"> <span><b>GL.iNet Slate AX</b><small>Pocket-sized, best for travel</small></span><b>$199.00</b></label>
+              <label class="ao-r"><input type="radio" name="ao-rtm" value="be58"> <span><b>ASUS RT-BE58U</b><small>Reliable Wi-Fi 7 for everyday use</small></span><b>$199.99</b></label>
+              <label class="ao-r"><input type="radio" name="ao-rtm" value="ax58"> <span><b>ASUS RT-AX58U</b><small>Most affordable</small></span><b>$149.99</b></label>
+              <label class="ao-r"><input type="radio" name="ao-rtm" value="be88"> <span><b>ASUS RT-BE88U</b><small>Top performance, fastest VPN speeds</small></span><b>$399.99</b></label>
+              <label class="ao-r"><input type="radio" name="ao-rtm" value="byo"> <span><b>Bring your own router</b><small>Modern, with WireGuard support</small></span><b>$50.00</b></label>
+              <p class="ao-n">Prices include the $50 setup and follow current list prices, which may change.</p>
+              <p class="ao-n ao-warn" id="ao-rtip" hidden>Tip: the router connects to your Dedicated residential IP, so you’ll usually want both.</p>
+            </div>
+          </div>
+          <div class="ao-c">
+            <label class="ao-h"><input type="checkbox" id="ao-ml"><span><span class="ao-t">Mail plan upgrade</span><span class="ao-p">From +$5/mo</span></span></label>
+            <p class="ao-d">Bronze is already included: 30 mail items, 5 scanned pages and 2 recipients a month. Upgrade at cost if you get more mail.</p>
+            <div class="ao-sub" role="radiogroup" aria-labelledby="ao-mlq">
+              <p class="ao-q" id="ao-mlq">Which mail plan would you like?</p>
+              <label class="ao-r"><input type="radio" name="ao-mlt" value="silver"> <span><b>Silver</b><small>60 items, 10 pages, 3 recipients</small></span><b>+$5/mo</b></label>
+              <label class="ao-r"><input type="radio" name="ao-mlt" value="gold"> <span><b>Gold</b><small>125 items, 20 pages, 4 recipients, unlimited pickup</small></span><b>+$20/mo</b></label>
+              <label class="ao-r"><input type="radio" name="ao-mlt" value="unl"> <span><b>Unlimited</b><small>Unlimited items and shredding, 100 pages, 5 recipients</small></span><b>+$60/mo</b></label>
+              <p class="ao-n">Yearly plans pay the lower yearly rate: +$55, +$220 or +$550 a year.</p>
+            </div>
+          </div>
+          <div class="ao-c">
+            <label class="ao-h"><input type="checkbox" id="ao-pb"><span><span class="ao-t">The Nomad Playbook</span><span class="ao-p">$50 once</span></span></label>
+            <p class="ao-d">Our field guide to living abroad: fee-free ATM cards, keeping your US number cheaply, laptop settings on the road, tax residency basics and a Medellín guide. Educational only.</p>
+          </div>
+          <div class="ao-c">
+            <label class="ao-h"><input type="checkbox" id="ao-ls"><span><span class="ao-t">Residential lease</span><span class="ao-p">$300 once</span></span></label>
+            <p class="ao-d">Not required. A signed Florida lease in your name, if you want extra supporting evidence of your domicile.</p>
+          </div>
+          <div class="ao-c ao-info">
+            <p class="ao-t" style="margin:0">Also available later</p>
+            <p class="ao-d"><b>Online notary, $25 a session</b>, when you sign USPS Form 1583. In-person notarizing is free.</p>
+            <p class="ao-d"><b>Extra family members and businesses</b> come up in the next few steps.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ob-step ob-wide" data-step="6">
+        <p class="ob-n">Step 6</p>
         <h1>Review and pay</h1>
         <p class="mute ob-sub">Check your order, then pay securely with Stripe.</p>
         <div class="pay">
@@ -1466,6 +1543,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
             <p class="pay-sub" id="pay-sub"></p>
             <div class="pay-row"><span><b>Ninja Nomad Premium</b><br><span class="pay-d">Florida residential address, domicile paperwork, utility bill, mail scanning and forwarding, registered agent, and your family covered.</span></span><b id="pay-line"></b></div>
             <div class="pay-row"><label class="biz-r" style="font-weight:400"><input type="checkbox" id="pay-lsel"> <span><b>Add a residential lease</b> <span class="mute">(optional)</span><br><span class="pay-d">Not required. A signed Florida lease in your name, if you want extra supporting evidence of your domicile. One-time $300.</span></span></label><b id="pay-lease">$0.00</b></div>
+            <div id="pay-adds"></div>
             <div class="pay-row"><span>12-month membership</span><span id="pay-term"></span></div>
             <div class="pay-row pay-tot"><span>Total due today</span><b id="pay-tot"></b></div>
           </div>
@@ -1480,8 +1558,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           </div>
         </div>
       </div>
-      <div class="ob-step" data-step="6">
-        <p class="ob-n">Step 6</p>
+      <div class="ob-step" data-step="7">
+        <p class="ob-n">Step 7</p>
         <h1>Tell us about yourself</h1>
         <p class="mute ob-sub">Enter your legal name exactly as it appears on your passport or driver's license. We use it on your lease, your Declaration of Domicile and USPS Form 1583.</p>
         <div class="ob-opt me" style="cursor:default">
@@ -1492,8 +1570,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p class="note" style="margin:6px 0 0">A number that gets texts or WhatsApp abroad. We use it for urgent mail alerts and account security.</p></div>
         </div>
       </div>
-      <div class="ob-step" data-step="7">
-        <p class="ob-n">Step 7</p>
+      <div class="ob-step" data-step="8">
+        <p class="ob-n">Step 8</p>
         <h1>What was your last permanent address?</h1>
         <p class="mute ob-sub">The home address you most recently lived at, usually the one on your current driver's license. Please don't use a mail forwarding or PO box address. We use it to build your checklist for cutting ties with your former state.</p>
         <div class="ob-opt me" style="cursor:default">
@@ -1506,8 +1584,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <div class="ob-note" id="ad-note" role="status"></div>
         </div>
       </div>
-      <div class="ob-step" data-step="8">
-        <p class="ob-n">Step 8</p>
+      <div class="ob-step" data-step="9">
+        <p class="ob-n">Step 9</p>
         <h1>Where should we forward letters when you ask?</h1>
         <p class="mute ob-sub">This is your default forwarding address. We never forward anything unless you request it from your inbox, and you can change this any time.</p>
         <label class="ob-opt"><span><input type="radio" name="fw" id="fw-same" value="same" checked> Use my last permanent address:</span><span class="fw-addr" id="fw-prev"></span></label>
@@ -1521,8 +1599,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
         </div>
         <label class="ob-opt"><span><input type="radio" name="fw" id="fw-none" value="none"> I don't have one yet. I'll enter an address each time I forward.</span></label>
       </div>
-      <div class="ob-step" data-step="9">
-        <p class="ob-n">Step 9</p>
+      <div class="ob-step" data-step="10">
+        <p class="ob-n">Step 10</p>
         <h1>Will an adult family member share your address?</h1>
         <p class="mute ob-sub">Your plan includes a second adult, such as a spouse or partner, at no extra cost. Each adult after that joins at 50% off your plan. We'll email each person an invite. <b>They complete their own short sign-up, including having their USPS Form 1583 notarized online.</b></p>
         <label class="ob-opt"><span><input type="radio" name="adl" id="adl-no" value="no" checked> No, it's just me</span></label>
@@ -1531,8 +1609,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <button type="button" class="lnk kids-add" id="adl-add">+ Add another adult</button>
         </div>
       </div>
-      <div class="ob-step" data-step="10">
-        <p class="ob-n">Step 10</p>
+      <div class="ob-step" data-step="11">
+        <p class="ob-n">Step 11</p>
         <h1>Do you have children under 18 to add to your address?</h1>
         <p class="mute ob-sub">Your first two children under 18 share your Florida address and mailbox at no extra cost. Each child after that is $40 a month. It helps with school records, passports and their own mail.</p>
         <label class="ob-opt"><span><input type="radio" name="kids" id="kids-no" value="no" checked> No, I have no children to add</span></label>
@@ -1541,8 +1619,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <button type="button" class="lnk kids-add" id="kids-add">+ Add another child</button>
         </div>
       </div>
-      <div class="ob-step" data-step="11">
-        <p class="ob-n">Step 11</p>
+      <div class="ob-step" data-step="12">
+        <p class="ob-n">Step 12</p>
         <h1>Will you get mail for a business, trust or estate?</h1>
         <p class="mute ob-sub">One business, trust or estate is included in your plan, with Florida registered agent service. Each additional one is $15 a month. If your company isn't formed yet, fill this in with the details you plan to use. <b>USPS rules mean we must return business mail to the sender if the business isn't listed on your Form 1583.</b></p>
         <label class="ob-opt"><span><input type="radio" name="biz" id="biz-no" value="no" checked> No, all my mail is addressed to me personally</span></label>
@@ -1574,8 +1652,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           </div>
         </div>
       </div>
-      <div class="ob-step" data-step="12">
-        <p class="ob-n">Step 12</p>
+      <div class="ob-step" data-step="13">
+        <p class="ob-n">Step 13</p>
         <h1>Do you go by any other names?</h1>
         <p class="mute ob-sub">Add any other full names people might use on your mail, such as a maiden name, a shortened first name or a former married name. For example, if your legal name is Alexander Smith, add "Alex Smith". Mail must match a name on your Form 1583, so anything addressed to a name we don't have may be returned to the sender.</p>
         <div class="ob-opt" style="cursor:default">
@@ -1584,8 +1662,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p class="note" style="margin:0">Leave this blank if you only use your legal name.</p>
         </div>
       </div>
-      <div class="ob-step ob-wide" data-step="13">
-        <p class="ob-n">Step 13</p>
+      <div class="ob-step ob-wide" data-step="14">
+        <p class="ob-n">Step 14</p>
         <h1>Your home state: Florida</h1>
         <p class="mute ob-sub">Ninja Nomad is Florida only, so we know its rules, forms and DMV process inside out. Here's how it compares with Texas, the other popular choice for people on the move.</p>
         <div class="stc">
@@ -1594,25 +1672,25 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <div class="st-card st-tx" aria-label="Texas, for comparison only"><span class="pl-tag">For comparison</span><h3>Texas</h3><ul class="check" id="st-tx"></ul><p class="note" style="margin:12px 0 0">Ninja Nomad doesn't offer Texas addresses.</p></div>
         </div>
       </div>
-      <div class="ob-step ob-wide" data-step="14">
-        <p class="ob-n">Step 14</p>
+      <div class="ob-step ob-wide" data-step="15">
+        <p class="ob-n">Step 15</p>
         <h1>Which best describes you?</h1>
         <p class="mute ob-sub">This helps us tailor your checklist and the tips we send you.</p>
         <div class="who" id="who"></div>
       </div>
-      <div class="ob-step ob-wide" data-step="15">
-        <p class="ob-n">Step 15</p>
+      <div class="ob-step ob-wide" data-step="16">
+        <p class="ob-n">Step 16</p>
         <h1>What do you want to achieve?</h1>
         <p class="mute ob-sub">Choose all that apply.</p>
         <div class="who" id="goals"></div>
       </div>
-      <div class="ob-step ob-wide" data-step="16">
+      <div class="ob-step ob-wide" data-step="17">
         <p class="ob-n">Step 16, last one</p>
         <h1>Where did you first hear about Ninja Nomad?</h1>
         <p class="mute ob-sub">Pick one. If you saw an ad first, choose "An ad".</p>
         <div class="who hear" id="hear"></div>
       </div>
-      <div class="ob-step ob-wide" data-step="17">
+      <div class="ob-step ob-wide" data-step="18">
         <p class="ob-n">You're in</p>
         <h1 id="done-h">Welcome to Ninja Nomad!</h1>
         <p class="mute ob-sub">Your sign-up is complete. Here's what happens next. Most members finish in a day or two.</p>
@@ -2403,6 +2481,20 @@ const plDraw=()=>{const b=document.querySelector('[name=pl-bill]:checked').value
 document.querySelectorAll('[name=pl-bill]').forEach(r=>r.addEventListener('change',()=>{$('pl-founder').checked=false;plDraw()}));
 plDraw();
 document.querySelectorAll('[name=pl-fpay]').forEach(r=>r.addEventListener('change',()=>{if(!$('pl-founder').checked){$('pl-founder').checked=true;$('pl-founder').dispatchEvent(new Event('change',{bubbles:true}))}}));
+const AO_RT={slate:['GL.iNet Slate AX',199],be58:['ASUS RT-BE58U',199.99],ax58:['ASUS RT-AX58U',149.99],be88:['ASUS RT-BE88U',399.99],byo:['Bring your own router setup',50]};
+const AO_ML={silver:['Silver',5,55],gold:['Gold',20,220],unl:['Unlimited',60,550]};
+const aoRows=(k)=>{const q=s=>document.querySelector(s),rows=[],m=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),dep=k==='dep',yr=k==='a'||k==='full';
+ const rec=(name,mo,yrp)=>{const amt=yr?yrp:mo*3;rows.push([name,dep?`${m(mo)}/mo, starts at launch`:(yr?'Billed yearly':'Billed quarterly'),dep?'At launch':m(amt),dep?0:amt])};
+ if($('ao-ip').checked)rec('Dedicated residential IP',25,300);
+ const ml=q('[name=ao-mlt]:checked');if($('ao-ml').checked&&ml){const t=AO_ML[ml.value];rec(`${t[0]} mail plan upgrade`,t[1],t[2])}
+ const rt=q('[name=ao-rtm]:checked');if($('ao-rt').checked&&rt){const t=AO_RT[rt.value];rows.push([t[0],rt.value==='byo'?'We set up and test your own router':'Router + $50 setup, configured and shipped',dep?'At launch':m(t[1]),dep?0:t[1]])}
+ if($('ao-pb').checked)rows.push(['The Nomad Playbook','One-time',dep?'At launch':m(50),dep?0:50]);
+ return rows};
+const aoSync=()=>{$('ao-rtip').hidden=!($('ao-rt').checked&&!$('ao-ip').checked)};
+['ao-ip','ao-rt','ao-ml','ao-pb'].forEach(i=>$(i).addEventListener('change',()=>{aoSync();payDraw()}));
+document.querySelectorAll('[name=ao-rtm],[name=ao-mlt]').forEach(e=>e.addEventListener('change',()=>payDraw()));
+$('ao-ls').addEventListener('change',()=>{$('pay-lsel').checked=$('ao-ls').checked;payDraw()});
+$('pay-lsel').addEventListener('change',()=>{$('ao-ls').checked=$('pay-lsel').checked});
 const payDraw=()=>{const f=$('pl-founder').checked,b=document.querySelector('[name=pl-bill]:checked').value;
  const full=document.querySelector('[name=pl-fpay]:checked')?.value==='full';
  const o=f?(full?{big:'$2,159.88',per:'for the year',sub:'Founding rate, $179.99 a month, paid in full. Your price never goes up while you stay a member. Refundable at launch on request.',line:'$2,159.88',tot:'$2,459.88',term:'Paid in full'}:
@@ -2410,7 +2502,7 @@ const payDraw=()=>{const f=$('pl-founder').checked,b=document.querySelector('[na
   b==='a'?{big:'$2,639.88',per:'per year',sub:'$219.99 a month, billed yearly',line:'$2,639.88',tot:'$2,939.88',term:'Paid in full'}:
   {big:'$779.97',per:'every 3 months',sub:'$259.99 a month, billed quarterly',line:'$779.97',tot:'$1,079.97',term:'4 payments of $779.97'};
  $('pay-big').textContent=o.big+' '+o.per;$('pay-sub').textContent=o.sub;$('pay-line').textContent=o.line;$('pay-tot').textContent=o.tot;$('pay-term').textContent=o.term;{const L=$('pay-lsel').checked,dep=f&&!full,base={f:full?2159.88:215.99,a:2639.88,q:779.97}[f?'f':b],m=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  $('pay-lease').textContent=L?(dep?'$300.00 at launch':'$300.00'):'$0.00';$('pay-tot').textContent=m(base+(L&&!dep?300:0))+(dep?' today':'')}};
+  $('pay-lease').textContent=L?(dep?'$300.00 at launch':'$300.00'):'$0.00';const ar=aoRows(f?(full?'full':'dep'):b);$('pay-adds').innerHTML=ar.map(x=>`<div class="pay-row"><span><b>${x[0]}</b><br><span class="pay-d">${x[1]}</span></span><b>${x[2]}</b></div>`).join('');$('pay-tot').textContent=m(base+(L&&!dep?300:0)+ar.reduce((t,x)=>t+x[3],0))+(dep?' today':'')}};
 $('pay-lsel').addEventListener('change',payDraw);
 $('pay-btn').addEventListener('click',()=>{const m=$('pay-msg');m.className='ob-note on';
  if(!$('pay-agree').checked){m.classList.add('warn');m.textContent='Please agree to the Terms of Service and Privacy Policy first.';return}
@@ -2793,22 +2885,23 @@ document.querySelectorAll('[name=d183]').forEach(r=>r.addEventListener('change',
 $('ob-form').addEventListener('submit',e=>{e.preventDefault();const a=obAns();
  if(obStep==1){if(!a.d183){$('ob-err').textContent='Please choose Yes or No.';return}
   if(a.d183==='yes'&&!a.state){$('ob-err').textContent='Please choose the state.';return}}
- if(obStep==6){if(!$('me-first').value.trim()||!$('me-last').value.trim()){$('ob-err').textContent='Please enter your first and last name.';return}
+ if(obStep==7){if(!$('me-first').value.trim()||!$('me-last').value.trim()){$('ob-err').textContent='Please enter your first and last name.';return}
   if($('me-tel').value.replace(/\D/g,'').length<6){$('ob-err').textContent='Please enter a phone number we can reach you on.';return}}
- if(obStep==7){const us=$('ad-co').value==='US';
+ if(obStep==8){const us=$('ad-co').value==='US';
   if(!$('ad-1').value.trim()||!$('ad-city').value.trim()||(us&&!$('ad-st').value)){$('ob-err').textContent='Please fill in your street, city and state.';return}
   if(us&&!/^\d{5}(-\d{4})?$/.test($('ad-zip').value.trim())){$('ob-err').textContent='Please enter a 5-digit ZIP code.';return}}
- if(obStep==8&&$('fw-other').checked&&(!$('fw-1').value.trim()||!$('fw-city').value.trim())){$('ob-err').textContent='Please fill in the street and city for your forwarding address.';return}
- if(obStep==11&&$('biz-yes').checked){if(!$('biz-name').value.trim()||!$('biz-purpose').value.trim()){$('ob-err').textContent="Please add the business's legal name and what it does.";return}
+ if(obStep==9&&$('fw-other').checked&&(!$('fw-1').value.trim()||!$('fw-city').value.trim())){$('ob-err').textContent='Please fill in the street and city for your forwarding address.';return}
+ if(obStep==12&&$('biz-yes').checked){if(!$('biz-name').value.trim()||!$('biz-purpose').value.trim()){$('ob-err').textContent="Please add the business's legal name and what it does.";return}
   if(!$('biz-new').checked&&!$('biz-st').value){$('ob-err').textContent='Please choose the state where the business is registered.';return}
   if(!$('biz-noaddr').checked&&(!$('biz-a1').value.trim()||!$('biz-city').value.trim())){$('ob-err').textContent="Please add the business's street and city, or tick that it has no address.";return}}
- if(obStep==12){for(const e of $('al-list').querySelectorAll('input')){const v=e.value.trim();if(v&&v.split(/\s+/).length<2){$('ob-err').textContent='Please enter each name in full, with a first and last name.';return}}}
- if(obStep==14&&$('who-other').checked&&!$('who-txt').value.trim()){$('ob-err').textContent='Please tell us a little about your situation.';return}
- if(obStep==15){if(!document.querySelector('[name=goal]:checked')){$('ob-err').textContent='Please choose at least one.';return}
+ if(obStep==13){for(const e of $('al-list').querySelectorAll('input')){const v=e.value.trim();if(v&&v.split(/\s+/).length<2){$('ob-err').textContent='Please enter each name in full, with a first and last name.';return}}}
+ if(obStep==15&&$('who-other').checked&&!$('who-txt').value.trim()){$('ob-err').textContent='Please tell us a little about your situation.';return}
+ if(obStep==16){if(!document.querySelector('[name=goal]:checked')){$('ob-err').textContent='Please choose at least one.';return}
   if($('goal-other').checked&&!$('goal-txt').value.trim()){$('ob-err').textContent='Please tell us what else you want to achieve.';return}}
- if(obStep==16&&!document.querySelector('[name=hear]:checked')){$('ob-err').textContent='Please pick one.';return}
- if(obStep==9){const k=adlOk();if(k){$('ob-err').textContent=k;return}}
- if(obStep==10){const k=kidsOk();if(k){$('ob-err').textContent=k;return}}
+ if(obStep==17&&!document.querySelector('[name=hear]:checked')){$('ob-err').textContent='Please pick one.';return}
+ if(obStep==10){const k=adlOk();if(k){$('ob-err').textContent=k;return}}
+ if(obStep==11){const k=kidsOk();if(k){$('ob-err').textContent=k;return}}
+ if(obStep==5){if($('ao-rt').checked&&!document.querySelector('[name=ao-rtm]:checked')){$('ob-err').textContent='Please choose which router you\'d like, or untick the travel router.';return}if($('ao-ml').checked&&!document.querySelector('[name=ao-mlt]:checked')){$('ob-err').textContent='Please choose a mail plan, or untick the upgrade.';return}}
  if(obStep==3&&!$('tx-st').value){$('ob-err').textContent='Please choose the state you live in now.';return}
  obStep=Math.min(OB_TOTAL,obStep+1);obShow();scrollTo(0,0)});
 $('ob-back').addEventListener('click',()=>{obStep=Math.max(1,obStep-1);obShow()});
