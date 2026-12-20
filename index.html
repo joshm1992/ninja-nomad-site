@@ -2073,7 +2073,10 @@ window.nnAuth=(()=>{
  if(sb)sb.auth.onAuthStateChange((ev,s)=>{if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&(fromLink||flagged()))setTimeout(go,0)});
  return{
   client:sb,
-  async google(){if(!sb)return say(down);flag(true);
+  async google(){if(!sb)return say(down);
+   try{const st=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json());
+    if(!(st.external&&st.external.google))return say('Google sign-in is coming very soon. Please continue with email for now.')}catch(e){}
+   flag(true);
    const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:base}});
    if(error){flag(false);say(nice(error))}},
   async email(mode,email,pw){if(!sb)return say(down);
