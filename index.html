@@ -432,7 +432,7 @@ input:is([type=text],[type=email],[type=tel],[type=number],[type=date],[type=url
 .fw-f{padding-left:32px;font-weight:400}
 .fw-f>span{display:block}
 .fw-f .two>span{display:block}
-.ob-opt:not(:has(#fw-other:checked)) .fw-f{display:none}
+.ob-opt:not(:has(#fw-other:checked)) #fw-fields{display:none}
 .kids-f{display:grid;gap:12px;padding-left:32px}
 .kid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
 @media(max-width:600px){.kid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -441,7 +441,7 @@ input:is([type=text],[type=email],[type=tel],[type=number],[type=date],[type=url
 .kid .free{grid-column:1/-1;font-size:14px;font-weight:600;margin:0}
 .kid button{min-height:48px;min-width:44px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;border-radius:10px}
 .kids-add{justify-self:start;margin-left:32px}
-.ob-opt:not(:has(#kids-yes:checked)) .kids-f,.ob-opt:not(:has(#kids-yes:checked)) .kids-add{display:none}
+.ob-opt:not(:has(#kids-yes:checked)) #kids-list,.ob-opt:not(:has(#kids-yes:checked)) #kids-add{display:none}
 .adl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 .adl .wide{grid-column:1/3}
 @media(max-width:600px){.adl{grid-template-columns:minmax(0,1fr) auto}.adl .wide,.adl>div{grid-column:1}}
