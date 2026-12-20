@@ -2682,6 +2682,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   if(fs==5){fs=6;window.fPrep?.(6);fShow();window.ptGo?.('settings');return}
   if(fs==6&&document.querySelector('[name=f-not]:checked')?.value!=='person'&&!window.nfOK){$('nfee').hidden=false;$('nfee-ok').focus();return}
   if(fs==6){const on=document.querySelector('[name=f-not]:checked')?.value!=='person';$('f-donep').textContent=on?'Preview: your online notary session opens in a new tab here. Once your notarized Form 1583 comes back, we’ll unlock your Mail and My address pages.':'Preview: your Form 1583 downloads here. After a notary signs and stamps it, upload every page from your Documents tab and we’ll unlock your Mail and My address pages.';fs=7;fShow();window.tdSet?.(0,on?'Notary session started':'Waiting for your signed form upload');$('f-back').hidden=true;$('f-next').hidden=true;return}fs=Math.min(fMax,fs+1);if(fs==4&&fNone())fs=5;window.fPrep?.(fs);fShow()});
+ window.nnF={get:()=>fs,set:n=>{n=+n;if(!(n>=1&&n<=fMax))return;fs=n;window.fPrep?.(fs);fShow();if(fs>FT){$('f-back').hidden=true;$('f-next').hidden=true}}};
  $('f-back').addEventListener('click',()=>{fs=Math.max(1,fs-1);if(fs==4&&fNone())fs=3;window.fPrep?.(fs);fShow()});
  $('pt-nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.classList.contains('lock'))return;if(a.dataset.k==='help'){window.icOpen?.();return}
   window.ptGo?.(a.dataset.k);document.querySelectorAll('#pt-nav a').forEach(x=>x.classList.toggle('on',x===a));$('pt-crumb').textContent=a.querySelector('.t').textContent;$('pt-side').classList.remove('open');miniSync()});
@@ -2751,6 +2752,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   bizList.push($('mb-type').value+': '+nm);
   ['f-bizlist','st-biz'].forEach(id=>{$(id).innerHTML='';bizList.forEach((t,i)=>{const c=document.createElement('span');c.textContent=t+(i?' (+$15/mo)':' (included)');$(id).append(c)})});
   $('st-biznone').hidden=true;['mb-name','mb-pur','mb-tel','mb-county','mb-a1','mb-city','mb-zip'].forEach(i=>$(i).value='');mbClose()});
+ window.nnBiz={get:()=>bizList.slice(),set:a=>{if(!Array.isArray(a)||!a.length)return;bizList.splice(0,bizList.length,...a);['f-bizlist','st-biz'].forEach(id=>{$(id).innerHTML='';bizList.forEach((t,i)=>{const c=document.createElement('span');c.textContent=t+(i?' (+$15/mo)':' (included)');$(id).append(c)})});$('st-biznone').hidden=true}};
 }
 {const q=s=>document.querySelector(s),VMAX=13;let vs=0;
  const VEH=[];window.VEH=VEH;let vEdit=null,vInit=null;
@@ -2765,6 +2767,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   $('v-introh').textContent=VEH.length?'Register another vehicle':'Register your vehicles in Florida';$('v-start').textContent=VEH.length?'Register another vehicle':'Register a vehicle'};
  const vSave=st=>{const name=`${v('v-year')} ${v('v-make')} ${v('v-model')}`.trim();let x=VEH.find(y=>y.id===vEdit);
   if(!x){x={id:Date.now()+Math.random()};VEH.push(x);vEdit=x.id}Object.assign(x,{name,st,snap:vSnap()});vCards()};
+ window.nnVeh={get:()=>{const m=vFields().map(e=>/^v-(2?dl|lacct)$/.test(e.id));return VEH.map(x=>({id:x.id,name:x.name,st:x.st,snap:(x.snap||[]).map((v,i)=>m[i]?'':v)}))},set:a=>{if(!Array.isArray(a)||!a.length)return;VEH.splice(0,VEH.length,...a);vCards()}};
  const COL=['Black','White','Silver','Gray','Blue','Red','Green','Brown','Beige','Gold','Orange','Yellow','Purple','Maroon','Tan','Other'];
  $('v-c1').innerHTML='<option value="">Choose a color</option>'+COL.map(c=>`<option>${c}</option>`).join('');$('v-c2').innerHTML='<option value="">None</option>'+COL.map(c=>`<option>${c}</option>`).join('');
  $('v-prev').insertAdjacentHTML('beforeend',STATES.filter(x=>x!=='Florida').map(x=>`<option>${x}</option>`).join('')+'<option>Outside the U.S.</option>');
@@ -2854,6 +2857,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   const[b1,b2]=d.querySelectorAll('button');b1.addEventListener('click',()=>{d.querySelector('small').textContent=x.rel==='child'?'Preview: you could edit their details here.':'Invite sent again (preview).'});
   b2.addEventListener('click',()=>{if(b2.dataset.sure){PEOPLE.splice(PEOPLE.indexOf(x),1);people();ivDraw()}else{b2.dataset.sure=1;b2.textContent='Yes, remove'}});$('iv-people').append(d)})};
  $('iv-add').addEventListener('click',addRow);
+ window.nnPeople={get:()=>PEOPLE.slice(),set:a=>{if(!Array.isArray(a)||!a.length)return;PEOPLE.splice(0,PEOPLE.length,...a);people();ivDraw()}};
  $('iv-send').addEventListener('click',()=>{const er=t=>{$('iv-err').textContent=t};const rows=[...document.querySelectorAll('#iv-rows .iv-row')];if(!rows.length)return er('Add someone first.');
   const c=counts();if(c.sp>1)return er('You can add one spouse or partner. Add other adults as \u201cOther adult\u201d.');
   for(const r of rows){const g=k=>r.querySelector(k).value.trim(),rel=g('.r-rel');if(!g('.r-f')||!g('.r-l'))return er('Please fill in each person\u2019s first and last name.');
@@ -2928,7 +2932,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  const draw=()=>{$('td-list').innerHTML=TD.map(([t,tag,ds,btn],i)=>`<li id="td-${i}" class="${st[i].done?'done':''}"><input type="checkbox" aria-label="Mark \u201c${t}\u201d done"${st[i].done?' checked':''} data-i="${i}"><span class="tt">${t}<span class="tg${tag==='Required'?' req':''}">${tag}</span></span><p class="ds">${ds}</p><div class="ac"><button type="button" class="btn ghost" data-a="${i}">${btn}</button>${st[i].note?`<span class="mute" style="font-size:14px">${st[i].note}</span>`:''}</div></li>`).join('');
   const n=st.filter(x=>x.done).length;$('td-sum').textContent=`${n} of ${TD.length} done. Start with the required steps.`;
   document.querySelectorAll('#pt-chk li').forEach((li,i)=>li.classList.toggle('done',!!st[i]?.done))};
- window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};
+ window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
   if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
@@ -3019,6 +3023,37 @@ route();
 try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('hero-art').pauseAnimations()}catch(e){}
 
 tsInit();setTerm(1);
+/* Saves sign-up and Form 1583 answers as you go: in this browser right away, and to your Ninja Nomad account (Supabase) when you're logged in, so they reload on any device. ID numbers, passwords and codes are never saved here. */
+{const AREAS=['#ob-form','#f-card','#pv-settings'],SKIP=/^(f-idn|sv-|mfa)|idn$|-code$|-pw$|password|ssn|cvc|otp|search/i;
+ const ADD={kid:'kids-add',adl:'adl-add',bx:'biz-more',al:'al-add'},EXTRA={f:'nnF',biz:'nnBiz',veh:'nnVeh',ppl:'nnPeople',td:'nnTd'};
+ const sb=()=>window.nnAuth&&window.nnAuth.client;let uid=null,tmr=null,ready=false;
+ const key=()=>'nn-draft:'+(uid||'guest');
+ const fields=()=>AREAS.flatMap(a=>[...document.querySelectorAll(a+' input,'+a+' select,'+a+' textarea')]).filter(e=>(e.id||e.name)&&e.type!=='password'&&e.type!=='file'&&!SKIP.test(e.type==='radio'?e.name:(e.id||e.name)));
+ const collect=()=>{const v={};for(const e of fields()){if(e.type==='radio'){if(e.checked)v['r:'+e.name]=e.value}else if(e.type==='checkbox'){if(e.id)v['c:'+e.id]=e.checked}else if(e.id)v[e.id]=e.value}
+  const x={};for(const[k,o]of Object.entries(EXTRA)){const h=window[o];if(h)try{x[k]=h.get()}catch(e){}}
+  return{v,x,step:typeof obStep==='number'?obStep:1,at:Date.now()}};
+ const readLocal=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const save=()=>{if(!ready)return;const d=collect();try{localStorage.setItem(key(),JSON.stringify(d))}catch(e){}
+  clearTimeout(tmr);if(uid&&sb())tmr=setTimeout(()=>sb().auth.updateUser({data:{nn_draft:d}}).catch(()=>{}),1500)};
+ const ensure=id=>{const m=/^(kid|adl|bx|al)-/.exec(id);if(!m||document.getElementById(id))return;const b=document.getElementById(ADD[m[1]]);for(let n=0;n<8&&b&&!document.getElementById(id);n++)b.click()};
+ const apply=d=>{if(!d||!d.v)return;ready=false;const pass=()=>{const fire=e=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+  for(const[k,val]of Object.entries(d.v)){if(k.startsWith('r:')){const e=document.querySelector(`input[type=radio][name="${CSS.escape(k.slice(2))}"][value="${CSS.escape(val)}"]`);if(e&&!e.checked){e.checked=true;fire(e)}}
+   else if(k.startsWith('c:')){const id=k.slice(2);ensure(id);const e=document.getElementById(id);if(e&&e.checked!==val){e.checked=val;fire(e)}}
+   else{ensure(k);const e=document.getElementById(k);if(e&&e.value!==val){e.value=val;fire(e)}}}};pass();
+  if(d.x)for(const k of['biz','veh','ppl','td','f']){const h=window[EXTRA[k]];if(h&&d.x[k]!=null)try{h.set(d.x[k])}catch(e){}}
+  pass();
+  if(typeof obStep==='number'&&d.step>1&&d.step<=OB_TOTAL){obStep=d.step;obShow()}ready=true};
+ const newer=(a,b)=>!a?b:!b?a:(a.at||0)>=(b.at||0)?a:b;
+ const load=async()=>{let cloud=null;try{const{data}=await sb().auth.getUser();const u=data&&data.user;if(u){uid=u.id;cloud=u.user_metadata&&u.user_metadata.nn_draft||null}}catch(e){}
+  const mine=readLocal(key()),guest=uid?readLocal('nn-draft:guest'):null;const d=newer(newer(cloud,mine),guest);
+  apply(d);ready=true;if(d&&uid){try{localStorage.setItem(key(),JSON.stringify(d));localStorage.removeItem('nn-draft:guest')}catch(e){}if(d!==cloud)save()}};
+ document.addEventListener('input',e=>{if(e.target.closest&&AREAS.some(a=>e.target.closest(a)))save()});
+ document.addEventListener('change',e=>{if(e.target.closest&&AREAS.some(a=>e.target.closest(a)))save()});
+ ['ob-form','ptview'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>setTimeout(save,80)));
+ $('ob-form').addEventListener('submit',()=>setTimeout(save,50));
+ window.nnDraft={save,load,step:()=>obStep,clear:()=>{try{localStorage.removeItem(key())}catch(e){}}};
+ if(sb())sb().auth.onAuthStateChange((ev,ss)=>{if(ev==='SIGNED_IN'&&ss&&ss.user&&ss.user.id!==uid)setTimeout(load,0);if(ev==='SIGNED_OUT'&&uid){uid=null;ready=false;setTimeout(()=>location.reload(),150)}});
+ setTimeout(load,0)}
 }
 </script>
 
