@@ -112,7 +112,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 @media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}
 .terms{display:grid;gap:10px;margin:18px 0}
 .term{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
-.term input{accent-color:var(--red);width:20px;height:20px}
+.term input:is([type=radio],[type=checkbox]){accent-color:var(--red);width:20px;height:20px}
 .term.on{border-color:var(--red)}
 .term b{font-size:18px}
 .tag{background:var(--red);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap}
@@ -131,7 +131,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:5px;width:18px;heigh
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
 label{font-weight:600;display:block;margin-bottom:6px}
-input[type=number],input[type=email],input[type=text],input[type=search],select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number],input[type=email],input[type=text],input[type=search],input[type=tel],input[type=date],input[type=url],input[type=password],select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .out{background:var(--ind);color:#fff;border-radius:18px;padding:28px}
 .out .big{font-family:var(--hf);font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1;color:#fff}
 .out .big.neg{color:#ffb3a6}
@@ -299,7 +299,7 @@ body.onboard{padding-bottom:0!important}
 .ob-opt{display:grid;gap:12px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px;font-weight:500;cursor:pointer}
 .ob-opt:has(input:checked){border-color:var(--red)}
 .ob-opt span{display:flex;align-items:center;gap:12px}
-.ob-opt input{accent-color:var(--red);width:20px;height:20px;flex:none;margin:0}
+.ob-opt input:is([type=radio],[type=checkbox]){accent-color:var(--red);width:20px;height:20px;flex:none;margin:0}
 .ob-note{display:none;border-radius:12px;padding:14px 16px;font-size:15px;background:var(--bg);border-left:4px solid var(--ind2)}
 .ob-note.on{display:block}
 .ob-note.warn{border-left-color:var(--red);background:light-dark(#fff1ec,#3a1c18)}
@@ -329,7 +329,7 @@ body.onboard{padding-bottom:0!important}
 .pl-tog input:checked+span{background:var(--ind);color:#fff}
 .pl-tog input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .pl-tog em{font-style:normal;font-size:12px;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px}
-.pl-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.pl-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
 @media(max-width:760px){.pl-wrap{grid-template-columns:minmax(0,1fr)}}
 .pl-card{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:24px;margin:0;font-weight:400}
 #pl-main{border-color:var(--red)}
@@ -340,15 +340,32 @@ body.onboard{padding-bottom:0!important}
 .pl-bill{color:var(--mute);font-size:15px;margin:6px 0 18px}
 #pl-feat{font-size:15px}
 #pl-feat li span{display:block;color:var(--mute);font-size:14px}
-.pl-f{cursor:pointer;position:relative;background:var(--ind);color:#fff;border-color:var(--ind)}
+.pl-f{position:relative;background:var(--ind);color:#fff;border-color:var(--ind)}
 .pl-f .pl-tag{background:var(--red);color:#fff}
 .pl-f .pl-bill{color:#c9cfe4}
-.pl-f input{position:absolute;top:22px;right:22px;width:24px;height:24px;accent-color:var(--red);margin:0}
-.pl-f:has(input:checked){border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+.pl-fhead{display:block;cursor:pointer;margin:0;font-weight:400}
+#pl-founder{position:absolute;top:22px;right:22px;width:24px;height:24px;accent-color:var(--red);margin:0;cursor:pointer}
+.pl-f:has(#pl-founder:checked){border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+.pl-fq{font-weight:700;font-size:15px;margin:20px 0 10px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);color:#fff}
+.ob-opt label span.mute{display:inline}
+.pl-fopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl-fo{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;padding:16px 14px 14px;border:2px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;font-weight:400;transition:border-color .15s,background .15s}
+.pl-fo:hover{border-color:rgba(255,255,255,.5)}
+.pl-fo input{position:absolute;top:14px;right:12px;width:18px;height:18px;margin:0;accent-color:var(--red)}
+.pl-fo-t{font-weight:700;font-size:15px;padding-right:24px;line-height:1.25}
+.pl-fo-t em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;background:#fff;color:var(--ind);border-radius:999px;padding:1px 8px;margin-top:4px;vertical-align:middle}
+.pl-fo-a{font-family:var(--hf);font-weight:900;font-size:24px;line-height:1.1}
+.pl-fo-a small{font-family:var(--bf);font-weight:500;font-size:13px;color:#c9cfe4}
+.pl-fo-d{font-size:13.5px;line-height:1.4;color:#d6dbeb;padding-left:14px;position:relative}
+.pl-fo-d::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.pl-f:has(#pl-founder:checked) .pl-fo:has(input:checked){border-color:var(--red);background:rgba(217,80,44,.16)}
+.pl-f:not(:has(#pl-founder:checked)) .pl-fo input{opacity:.5}
+.pl-fo:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
+@media(max-width:600px){.pl-fopts{grid-template-columns:1fr}}
 .pl-left{font-weight:600;margin:0 0 12px}
 .pl-tick{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ind);font-weight:600;font-size:15px}
-.pl-f:has(input:checked) .pl-tick{background:var(--red);color:#fff}
-#ob-form:has(.pl-f input:checked) #pl-main{opacity:.55;border-color:var(--line)}
+.pl-f:has(#pl-founder:checked) .pl-tick{background:var(--red);color:#fff}
+#ob-form:has(#pl-founder:checked) #pl-main{opacity:.55;border-color:var(--line)}
 .pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:760px){.pay{grid-template-columns:minmax(0,1fr)}}
 .pay-sum{background:var(--ind);color:#fff;border-radius:18px;padding:26px}
@@ -360,7 +377,7 @@ body.onboard{padding-bottom:0!important}
 .pay-tot{font-size:17px}
 .pay-go{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:22px}
 .pay-ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer;margin-bottom:16px}
-.pay-ok input{width:22px;height:22px;flex:none;accent-color:var(--red);margin:2px 0 0}
+.pay-ok input:is([type=radio],[type=checkbox]){width:22px;height:22px;flex:none;accent-color:var(--red);margin:2px 0 0}
 .pay-btn{width:100%;gap:10px}
 .pay-cards{margin:12px 0 0}
 #pay-msg{margin-top:12px}
@@ -370,12 +387,20 @@ body.onboard{padding-bottom:0!important}
 .pay-refrow .btn{min-height:48px;padding:0 18px;color:var(--ink)}
 .me{display:grid;gap:14px}
 .me label{font-weight:600}
-.me-tel{display:flex;gap:8px}
-.me-tel select{flex:0 0 auto;width:auto}
-.me-tel input{flex:1}
+.me-tel{display:flex;gap:8px;align-items:stretch}
+.me-tel input{flex:1;min-width:0;width:100%}
+.me-tel>.btn{flex:none}
+.me-tel:has(>select){gap:0;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.me-tel:has(>select):focus-within{border-color:var(--ind2);box-shadow:0 0 0 3px color-mix(in srgb,var(--ind2) 22%,transparent)}
+.me-tel>select{flex:0 0 auto;width:auto;min-width:96px;border:0;border-right:1.5px solid var(--line);border-radius:0;background-color:var(--pale);font-weight:600}
+.me-tel:has(>select) input{border:0;border-radius:0;outline:none}
+.me input:is([type=text],[type=email],[type=tel],[type=date]),.me select{margin-top:6px}
+.me-tel input,.me-tel select{margin-top:0!important}
+input:is([type=text],[type=email],[type=tel],[type=number],[type=date],[type=url],[type=password],[type=search]):focus-visible,select:focus-visible{outline:none;border-color:var(--ind2);box-shadow:0 0 0 3px color-mix(in srgb,var(--ind2) 22%,transparent)}
+.me-tel :focus-visible{box-shadow:none!important}
 .fw-addr{display:block!important;padding-left:32px;color:var(--mute);font-size:15px}
 .fw-r{display:flex;align-items:center;gap:12px;margin:0;font-weight:500;cursor:pointer}
-.fw-r input{accent-color:var(--red);width:20px;height:20px;margin:0}
+.fw-r input:is([type=radio],[type=checkbox]){accent-color:var(--red);width:20px;height:20px;margin:0}
 .fw-f{padding-left:32px;font-weight:400}
 .fw-f>span{display:block}
 .fw-f .two>span{display:block}
@@ -397,7 +422,7 @@ body.onboard{padding-bottom:0!important}
 .ob-opt:not(:has(#adl-yes:checked)) #adl-list,.ob-opt:not(:has(#adl-yes:checked)) #adl-add{display:none}
 .biz h3{font-size:16px;margin:10px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
 .biz-r{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:0;cursor:pointer}
-.biz-r input{accent-color:var(--red);width:20px;height:20px;flex:none;margin:2px 0 0}
+.biz-r input:is([type=radio],[type=checkbox]){accent-color:var(--red);width:20px;height:20px;flex:none;margin:2px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ob-opt:not(:has(#biz-yes:checked)) #biz-f{display:none}
 .al{display:flex;gap:8px}
@@ -420,7 +445,7 @@ body.onboard{padding-bottom:0!important}
 .who-c{display:grid;gap:8px;align-content:start;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:0;font-weight:400;cursor:pointer}
 .who-c:has(input[type=radio]:checked),.who-c:has(input[type=checkbox]:checked){border-color:var(--red)}
 .who-h{display:flex;align-items:center;gap:10px;font-weight:600;margin:0;cursor:pointer}
-.who-h input{accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
+.who-h input:is([type=radio],[type=checkbox]){accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
 .who-d{color:var(--mute);font-size:15px;padding-left:30px}
 .hear .who-c{padding:14px 16px}
 .done{list-style:none;counter-reset:d;padding:0;margin:0 auto;max-width:640px;display:grid;gap:12px}
@@ -458,7 +483,7 @@ body.portal{padding-bottom:0!important}
 .f-opts{display:grid;gap:8px;margin:16px 0}
 .f-opts label{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:500;margin:0;cursor:pointer}
 .f-opts label:has(input:checked){border-color:var(--red)}
-.f-opts input{accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
+.f-opts input:is([type=radio],[type=checkbox]){accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
 .v-spin{width:56px;height:56px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--red);margin:24px auto;animation:vspin 1s linear infinite}
 @keyframes vspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.v-spin{animation-duration:3s}}
@@ -468,7 +493,7 @@ body.portal{padding-bottom:0!important}
 .td-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .td-list li{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;scroll-margin-top:20px}
 .td-list li.hl{border-color:var(--red)}
-.td-list input{width:22px;height:22px;accent-color:var(--red);margin:2px 0 0}
+.td-list input:is([type=radio],[type=checkbox]){width:22px;height:22px;accent-color:var(--red);margin:2px 0 0}
 .td-list .tt{font-weight:700}
 .td-list .tg{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;margin-left:6px;background:var(--bg);white-space:nowrap}
 .td-list .tg.req{background:#fde8e4;color:#b42318}
@@ -1402,19 +1427,32 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
             <p class="pl-bill" id="pl-b"></p>
             <ul class="check" id="pl-feat"></ul>
           </div>
-          <label class="pl-card pl-f" id="pl-fbox"><input type="checkbox" id="pl-founder">
-            <p class="pl-tag">Founding member</p>
+          <div class="pl-card pl-f" id="pl-fbox">
+            <label class="pl-fhead"><input type="checkbox" id="pl-founder" aria-label="Use the founding rate">
+            <p class="pl-tag">Founding member · 10 spots only</p>
             <h3>Claim a founding spot</h3>
             <p class="pl-price"><b>$179.99</b><span>/mo</span></p>
-            <p class="pl-bill">$2,159.88 for the year. 12-month commitment required. First 10 members only.</p>
+            <p class="pl-bill">$2,159.88 for the year, a 12-month membership. This rate is only for the first 10 members and won't be offered again.</p>
             <p class="pl-left" id="pl-left"></p>
-            <span class="pl-tick">Use the founding rate</span>
-          </label>
-        </div>
-        <div class="ob-opt me" id="pl-fpay" hidden style="cursor:default;max-width:none;margin-top:14px">
-          <p style="margin:0"><b>How would you like to hold your founding spot?</b></p>
-          <label class="biz-r"><input type="radio" name="pl-fpay" value="dep" checked> <span><b>10% refundable deposit: $215.99 today.</b> Fully refundable on request until we go live with 10 members. At launch it’s credited toward your year. The never-increase price lock comes only with the full-year option.</span></label>
-          <label class="biz-r"><input type="radio" name="pl-fpay" value="full"> <span><b>Full year upfront: $2,159.88 today.</b> Your price never goes up for as long as you stay a member. Refundable at launch if you ask.</span></label>
+            <span class="pl-tick">Use the founding rate</span></label>
+            <p class="pl-fq">Choose how to hold your spot</p>
+            <div class="pl-fopts" id="pl-fpay" role="radiogroup" aria-label="How to hold your founding spot">
+              <label class="pl-fo"><input type="radio" name="pl-fpay" value="dep" checked>
+                <span class="pl-fo-t">Hold with a deposit</span>
+                <span class="pl-fo-a">$215.99 <small>today</small></span>
+                <span class="pl-fo-d">10% of your founding year.</span>
+                <span class="pl-fo-d">Fully refundable on request until we launch with 10 members.</span>
+                <span class="pl-fo-d">Credited toward your year at launch, when the rest is due.</span>
+              </label>
+              <label class="pl-fo"><input type="radio" name="pl-fpay" value="full">
+                <span class="pl-fo-t">Pay the full year <em>Price lock</em></span>
+                <span class="pl-fo-a">$2,159.88 <small>today</small></span>
+                <span class="pl-fo-d">Your full first year, paid upfront.</span>
+                <span class="pl-fo-d">$179.99/mo never goes up for as long as you stay a member.</span>
+                <span class="pl-fo-d">Refundable at launch if you ask.</span>
+              </label>
+            </div>
+          </div>
         </div>
       </div>
       <div class="ob-step ob-wide" data-step="5">
@@ -2364,7 +2402,7 @@ if(CLAIMED>=10)$('pl-fbox').hidden=true;
 const plDraw=()=>{const b=document.querySelector('[name=pl-bill]:checked').value;$('pl-p').textContent='$'+BILL[b].p;$('pl-b').textContent=BILL[b].t};
 document.querySelectorAll('[name=pl-bill]').forEach(r=>r.addEventListener('change',()=>{$('pl-founder').checked=false;plDraw()}));
 plDraw();
-{const fp=()=>{$('pl-fpay').hidden=!$('pl-founder').checked};$('pl-founder').addEventListener('change',fp);document.querySelectorAll('[name=pl-bill]').forEach(r=>r.addEventListener('change',fp));fp()}
+document.querySelectorAll('[name=pl-fpay]').forEach(r=>r.addEventListener('change',()=>{if(!$('pl-founder').checked){$('pl-founder').checked=true;$('pl-founder').dispatchEvent(new Event('change',{bubbles:true}))}}));
 const payDraw=()=>{const f=$('pl-founder').checked,b=document.querySelector('[name=pl-bill]:checked').value;
  const full=document.querySelector('[name=pl-fpay]:checked')?.value==='full';
  const o=f?(full?{big:'$2,159.88',per:'for the year',sub:'Founding rate, $179.99 a month, paid in full. Your price never goes up while you stay a member. Refundable at launch on request.',line:'$2,159.88',tot:'$2,459.88',term:'Paid in full'}:
