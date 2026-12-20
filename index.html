@@ -313,7 +313,7 @@ body.onboard{padding-bottom:0!important}
 .tx-in .ob-opt label{font-weight:600}
 .tx-money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding-left:14px}
 .tx-money span{font-weight:600;color:var(--mute)}
-.tx-money input{border:0!important;min-height:48px;font-size:20px!important;font-weight:600}
+.tx-money input{flex:1;min-width:0;width:100%;border:0!important;min-height:48px;font-size:20px!important;font-weight:600;background:transparent;padding-left:6px}
 #tx-rng{width:100%;accent-color:var(--red);height:32px;margin:4px 0 0}
 .tx-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .tx-mine{text-align:center;margin:4px auto 0;font-size:15px}
@@ -1054,7 +1054,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
       <div><label for="ts-fs">Filing status</label><select id="ts-fs"><option value="s">Single</option><option value="j">Married filing jointly</option></select></div>
     </div>
     <label for="ts-inc" style="margin-top:14px">Yearly income ($)</label>
-    <input id="ts-inc" type="number" min="0" step="1000" value="100000" inputmode="numeric">
+    <input id="ts-inc" type="text" inputmode="numeric" pattern="[0-9,]*" autocomplete="off" value="100,000">
     <input id="ts-rng" type="range" min="25000" max="500000" step="5000" value="100000" aria-label="Yearly income slider">
     <div class="rng-l"><span>$25k</span><span>$500k</span></div>
     <div class="bars" id="bars" aria-live="polite"></div>
@@ -1370,7 +1370,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
             </div>
             <div class="ob-opt" style="cursor:default">
               <label for="tx-inc" style="margin:0">What is your yearly household income?</label>
-              <div class="tx-money"><span>$</span><input id="tx-inc" type="number" inputmode="numeric" min="0" step="1000" value="100000"></div>
+              <div class="tx-money"><span>$</span><input id="tx-inc" type="text" inputmode="numeric" pattern="[0-9,]*" autocomplete="off" value="100,000" aria-label="Yearly household income in dollars"></div>
               <input id="tx-rng" type="range" step="500" value="100000" aria-label="Yearly household income slider">
               <div class="tx-ends"><span>$25,000</span><span>$500,000+</span></div>
               <p class="tx-mine">My income: <b id="tx-mine"></b></p>
@@ -2132,6 +2132,8 @@ window.nnAuth=(()=>{
 </script>
 <script>
 {
+const numv=el=>{const v=parseInt(String(el.value).replace(/[^0-9]/g,''),10);return isNaN(v)?0:Math.min(v,99999999)};
+const numfmt=el=>{const v=numv(el),raw=String(el.value);if(raw.replace(/[^0-9]/g,'')===''){el.value='';return 0}const f=v.toLocaleString('en-US');if(el.value!==f){el.value=f;try{el.setSelectionRange(f.length,f.length)}catch(e){}}return v};
 const $=i=>document.getElementById(i);
 const fmt=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
 const ic={
@@ -2159,7 +2161,7 @@ $('terms').addEventListener('change',e=>setTerm(+e.target.value));
 let PLANP=219.99;
 function drawBars(p){
  if(p)PLANP=p;
- const st=$('ts-st').value,j=$('ts-fs').value==='j',inc=Math.max(0,+$('ts-inc').value||0);
+ const st=$('ts-st').value,j=$('ts-fs').value==='j',inc=numv($('ts-inc'));
  const t=TAX[st]?stateTax(st,inc,j):0,cost=Math.round(PLANP*12),net=t-cost,max=Math.max(t,cost,1);
  const rows=[{n:`${st} state income tax`,d:'what you stop paying in Florida',v:t,us:1},{n:'A year of Ninja Nomad',d:`$${PLANP}/mo plan`,v:cost}];
  $('bars').innerHTML=rows.map(r=>`<div class="bar${r.us?' us':''}"><div class="lab"><span><b>${r.n}</b> <span class="mute">${r.d}</span></span><b>${fmt(r.v)}</b></div><div class="tr"><div class="fill" style="width:${r.v/max*100}%"></div></div></div>`).join('')+
@@ -2169,8 +2171,8 @@ function drawBars(p){
 function tsInit(){
  $('ts-st').innerHTML=STATES.filter(x=>x!=='Florida').map(x=>`<option${x==='New York'?' selected':''}>${x}</option>`).join('');
  const sync=v=>{$('ts-rng').value=Math.min(500000,Math.max(25000,v))};
- $('ts-rng').addEventListener('input',()=>{$('ts-inc').value=$('ts-rng').value;drawBars()});
- $('ts-inc').addEventListener('input',()=>{sync(+$('ts-inc').value||0);drawBars()});
+ $('ts-rng').addEventListener('input',()=>{$('ts-inc').value=(+$('ts-rng').value).toLocaleString('en-US');drawBars()});
+ $('ts-inc').addEventListener('input',()=>{sync(numfmt($('ts-inc')));drawBars()});
  ['ts-st','ts-fs'].forEach(i=>$(i).addEventListener('change',()=>drawBars()));
 }
 
@@ -2342,7 +2344,7 @@ const stateTax=(st,inc,joint)=>{const d=TAX[st];if(!d)return 0;
  let t=0;br.forEach(([r,f],i)=>{const to=i+1<br.length?br[i+1][1]:Infinity;if(ti>f)t+=(Math.min(ti,to)-f)*r/100});return Math.round(t)};
 const TMIN=25000,TMAX=500000;
 const fmtD=n=>'$'+Math.round(n).toLocaleString('en-US');
-const tx=()=>{const st=$('tx-st').value,j=$('tx-fs').value==='j',inc=Math.max(0,+$('tx-inc').value||0);
+const tx=()=>{const st=$('tx-st').value,j=$('tx-fs').value==='j',inc=numv($('tx-inc'));
  const t=st?stateTax(st,inc,j):0;
  $('tx-out').textContent=fmtD(t);
  $('tx-mine').textContent=fmtD(inc);
@@ -2350,8 +2352,8 @@ const tx=()=>{const st=$('tx-st').value,j=$('tx-fs').value==='j',inc=Math.max(0,
  const net=t-219.99*12;$('tx-net').textContent=st&&TAX[st]?(net>0?`That's about ${fmtD(net)} a year more than a year of Ninja Nomad on yearly billing.`:`At this income, a year of Ninja Nomad costs about ${fmtD(-net)} more than you'd save in state tax.`):'';};
 $('tx-st').insertAdjacentHTML('beforeend',STATES.map(s=>`<option>${s}</option>`).join(''));
 $('tx-rng').min=TMIN;$('tx-rng').max=TMAX;
-$('tx-rng').addEventListener('input',()=>{$('tx-inc').value=$('tx-rng').value;tx()});
-$('tx-inc').addEventListener('input',()=>{const v=+$('tx-inc').value||0;$('tx-rng').value=Math.min(TMAX,Math.max(TMIN,v));tx()});
+$('tx-rng').addEventListener('input',()=>{$('tx-inc').value=(+$('tx-rng').value).toLocaleString('en-US');tx()});
+$('tx-inc').addEventListener('input',()=>{const v=numfmt($('tx-inc'));$('tx-rng').value=Math.min(TMAX,Math.max(TMIN,v));tx()});
 ['tx-st','tx-fs'].forEach(i=>$(i).addEventListener('change',tx));
 tx();
 const BILL={q:{p:259.99,t:'Billed $779.97 quarterly. Yearly total: $3,119.88 for a 12-month commitment.'},a:{p:219.99,t:'Billed $2,639.88 once a year.'}};
