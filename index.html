@@ -2049,6 +2049,46 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
   <p>© 2026 Ninja Nomad · Tampa Bay area, Florida · <a href="#legal-privacy">Privacy</a> · <a href="#legal-terms">Terms</a></p>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
+<script>
+/* Ninja Nomad logins: Supabase Auth (email + Google). The publishable key is safe to show in a web page. */
+window.nnAuth=(()=>{
+ const SB_URL='https://zocsgrgaxnegecameyrh.supabase.co',SB_KEY='sb_publishable_OM9LuVmGDK6joqtJJm6I_Q_oO5TmL-z';
+ const base=location.origin+location.pathname;
+ const fromLink=/access_token=|[?&]code=/.test(location.hash+location.search);
+ let sb=null;try{sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}})}catch(e){}
+ const say=m=>{const b=document.getElementById('sv-msg');if(b){b.style.display='block';b.textContent=m}};
+ const flag=v=>{try{v?localStorage.setItem('nn-after','1'):localStorage.removeItem('nn-after')}catch(e){}};
+ const flagged=()=>{try{return localStorage.getItem('nn-after')==='1'}catch(e){return false}};
+ const go=()=>{flag(false);location.hash='onboard'};
+ const nice=e=>{const m=(e&&e.message)||'';
+  if(/provider is not enabled|unsupported provider/i.test(m))return 'Google sign-in is coming very soon. Please continue with email for now.';
+  if(/invalid login credentials/i.test(m))return 'That email and password don\u2019t match. Try again, or sign up if you\u2019re new.';
+  if(/already registered/i.test(m))return 'You already have an account with this email. Please log in instead.';
+  if(/email not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox for our link.';
+  if(/rate limit|too many/i.test(m))return 'Too many tries. Please wait a few minutes and try again.';
+  if(/password/i.test(m))return m;
+  return 'Something went wrong. Please try again.'};
+ const down='Sign-in is unavailable right now. Please refresh the page and try again.';
+ if(sb)sb.auth.onAuthStateChange((ev,s)=>{if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&(fromLink||flagged()))setTimeout(go,0)});
+ return{
+  client:sb,
+  async google(){if(!sb)return say(down);flag(true);
+   const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:base}});
+   if(error){flag(false);say(nice(error))}},
+  async email(mode,email,pw){if(!sb)return say(down);
+   if(mode==='up'){say('Creating your account\u2026');
+    const{data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:base}});
+    if(error)return say(nice(error));
+    if(data.user&&data.user.identities&&data.user.identities.length===0)return say('You already have an account with this email. Please log in instead.');
+    if(!data.session)return say('Almost done! We sent a link to '+email+'. Open it to confirm your email, and you\u2019ll come right back here.');
+    return go()}
+   say('Signing you in\u2026');
+   const{error}=await sb.auth.signInWithPassword({email,password:pw});
+   if(error)return say(nice(error));go()},
+  async out(){if(sb)try{await sb.auth.signOut()}catch(e){}}
+ }})();
+</script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -2183,7 +2223,7 @@ const svDraw=()=>{const up=svMode==='up';
 $('sv-email').addEventListener('click',()=>{$('sv-emailform').classList.add('on');svDraw();$('sv-em').focus()});
 $('sv-sw').addEventListener('click',()=>{svMode=svMode==='up'?'in':'up';svDraw()});
 $('sv-edit').addEventListener('click',()=>{svStage=1;svDraw();$('sv-em').focus()});
-$('sv-google').addEventListener('click',()=>svIn("Preview: Google's own \u201cChoose an account\u201d screen would open here. Taking you to the first sign-up question\u2026"));
+$('sv-google').addEventListener('click',()=>nnAuth.google());
 $('sv-emailform').addEventListener('submit',e=>{e.preventDefault();$('sv-msg').style.display='none';
  if(svStage==1){const m=$('sv-em').value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){svSay('Please enter a valid email address.');return}
   $('sv-who').textContent=m;svStage=2;svDraw();$('sv-pw').focus();return}
@@ -2191,7 +2231,7 @@ $('sv-emailform').addEventListener('submit',e=>{e.preventDefault();$('sv-msg').s
  if(svMode==='up'&&!(pw.length>=8&&/\d/.test(pw)&&/[a-z]/i.test(pw))){svSay('Your password needs at least 8 characters, with a number and a letter.');return}
  if(!pw){svSay('Please enter your password.');return}
  $('sv-pw').value='';
- svIn(svMode==='up'?'Preview: your account would be created here. Taking you to the first sign-up question\u2026':'Preview: you\u2019d be signed in here. Taking you to the first sign-up question\u2026')});
+ nnAuth.email(svMode,$('sv-em').value.trim(),pw)});
 const STATES=['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 $('d183-state').insertAdjacentHTML('beforeend',STATES.map(s=>`<option>${s}</option>`).join(''));
 {const lg=document.querySelector('nav .logo').cloneNode(true);lg.removeAttribute('href');$('ob-logo').replaceWith(lg);lg.id='ob-logo'}
@@ -2395,7 +2435,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  try{if(localStorage.getItem('nnMini'))$('ptview').classList.add('mini')}catch(e){}
  document.addEventListener('click',e=>{if(narrow()&&$('pt-side').classList.contains('open')&&!$('pt-side').contains(e.target)){$('pt-side').classList.remove('open');miniSync()}});
  addEventListener('resize',miniSync);miniSync();
- $('pt-out').addEventListener('click',()=>{location.hash='start'});
+ $('pt-out').addEventListener('click',async()=>{await nnAuth.out();location.hash='start'});
 }
 {const PH=[['passport','Passport (U.S. or foreign)'],['dl','U.S. driver\'s license or state ID card'],['mil','U.S. uniformed service ID'],['access','U.S. access card'],['agency','U.S. federal agency ID'],['green','U.S. permanent resident card (green card)'],['nat','U.S. certificate of naturalization'],['uni','U.S. university ID'],['matricula','Matrícula consular'],['nexus','NEXUS card']];
  const draw=()=>{const usedDL=document.querySelector('[name=f-addr]:checked')?.value==='0',cur=document.querySelector('[name=f-photo]:checked')?.value;
@@ -2691,7 +2731,7 @@ $('ob-form').addEventListener('submit',e=>{e.preventDefault();const a=obAns();
  if(obStep==3&&!$('tx-st').value){$('ob-err').textContent='Please choose the state you live in now.';return}
  obStep=Math.min(OB_TOTAL,obStep+1);obShow();scrollTo(0,0)});
 $('ob-back').addEventListener('click',()=>{obStep=Math.max(1,obStep-1);obShow()});
-$('ob-out').addEventListener('click',()=>{location.hash='start'});
+$('ob-out').addEventListener('click',async()=>{await nnAuth.out();location.hash='start'});
 function route(){
  const h=location.hash.slice(1),help=h==='help',start=h==='start',lt=h==='legal-terms',lp=h==='legal-privacy',ob=h==='onboard',pt=h==='portal';
  document.body.classList.toggle('onboard',ob);document.body.classList.toggle('portal',pt);
