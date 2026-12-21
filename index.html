@@ -2062,6 +2062,35 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p class="note" id="nopt-note" role="status" style="margin:8px 0 0"></p>
         </div>
       </div>
+      <div class="mb-back" id="rmp" hidden>
+        <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="rmp-h" style="max-width:580px;position:relative">
+          <button type="button" class="nf-x" id="rmp-x" aria-label="Close">×</button>
+          <p class="ob-n" style="margin:0 0 6px">Step 3 · Your residential address</p>
+          <h2 id="rmp-h" style="margin-top:0">Residential address mail policy</h2>
+          <p>Your residential address is a real Florida home where you have the right to live. It is not a mail forwarding service. That’s what lets you use it for your driver’s license, banks and other official records. Because it’s a home, please send only important mail there.</p>
+          <h3 style="margin:20px 0 8px">What can be sent to your residential address</h3>
+          <ul class="fwd-l">
+            <li>Credit and debit cards</li>
+            <li>Letters from government agencies, such as the IRS or Social Security</li>
+            <li>Tax documents</li>
+            <li>Insurance cards and policies</li>
+            <li>Letters from the State of Florida, such as your driver’s license, voter card or vehicle registration</li>
+            <li>Legal notices, including service of process</li>
+            <li>Packages of a reasonable size</li>
+          </ul>
+          <p style="margin-top:18px">Everything else, like statements, bills, catalogs and everyday letters, goes to your <b>mailing address</b> (your private mailbox).</p>
+          <h3 style="margin:20px 0 8px">Good to know</h3>
+          <ul class="fwd-l">
+            <li><b>Packages are welcome.</b> We hold packages of a reasonable size for up to 45 days. Message us on WhatsApp to arrange pickup or forwarding.</li>
+            <li><b>Allow a little extra time.</b> Letters that arrive at your home are taken to our mail center to be scanned, so they can take <span id="rmp-lag">a few business days</span> to appear in your account. Expecting something urgent? Tell us on WhatsApp and we’ll watch for it.</li>
+            <li><b>Wrong address on everyday mail?</b> We’ll still get it to you, just more slowly. Ask the sender to switch to your mailing address.</li>
+          </ul>
+          <div style="display:grid;gap:10px;margin-top:18px;max-width:360px;margin-inline:auto">
+            <button type="button" class="btn" id="rmp-ok">Got it</button>
+            <button type="button" class="btn ghost" id="rmp-addr">See my addresses</button>
+          </div>
+        </div>
+      </div>
       <div class="mb-back" id="fwd" hidden>
         <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="fwd-h" style="max-width:560px;position:relative">
           <button type="button" class="nf-x" id="fwd-x" aria-label="Close">×</button>
@@ -2728,7 +2757,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
 {const SHORT={todo:'To-do',mail:'Mail',address:'Address',vehicles:'Vehicles',family:'Family',docs:'Docs',settings:'Settings',help:'Help'};const NAV=[['todo','To-do',0],['mail','Mail',1],['address','My address',0],['vehicles','Vehicles',0],['family','Family and invites',0],['docs','Documents',0],['settings','Settings',0],['help','Help',0]];
  const ICO={todo:'M9 11l3 3 8-8 M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',mail:'M3 6h18v12H3z M3 7l9 6 9-6',address:'M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',vehicles:'M5 16h14v-4l-2-5H7l-2 5z M5 16v2 M19 16v2 M8 13h.01 M16 13h.01',family:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.5 3-6 7-6s7 2.5 7 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14c2.5.7 4 2.8 4 6',docs:'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 2v3 M12 19v3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M2 12h3 M19 12h3 M4.9 19.1L7 17 M17 7l2.1-2.1',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01'};
  $('pt-nav').innerHTML=NAV.map(([k,t,l],i)=>`<a href="#portal" data-k="${k}" title="${t}${l?' (after Form 1583)':''}" class="${i?'':'on'}${l?' lock':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg><span class="t">${t}</span><span class="ts" aria-hidden="true">${SHORT[k]}</span>${l?'<small>After 1583</small>':''}</a>`).join('');
- const CK=[['Notarize USPS Form 1583','Required',1],['Set up USPS mail forwarding','Recommended'],['Sign your membership agreement (and optional lease)','Required'],['Sign your Declaration of Domicile','Recommended'],['Get your Florida driver\'s license','Recommended'],['Register to vote in Florida','Optional, if eligible'],['Register your vehicles in Florida','Optional'],['Update your banks and cards','Recommended'],['Update your insurance','Recommended'],['File IRS Form 8822','Recommended'],['Cut ties with your former state','Recommended']];
+ const CK=[['Notarize USPS Form 1583','Required',1],['Set up USPS mail forwarding','Recommended'],['Read the residential mail policy','Required'],['Sign your membership agreement (and optional lease)','Required'],['Sign your Declaration of Domicile','Recommended'],['Get your Florida driver\'s license','Recommended'],['Register to vote in Florida','Optional, if eligible'],['Register your vehicles in Florida','Optional'],['Update your banks and cards','Recommended'],['Update your insurance','Recommended'],['File IRS Form 8822','Recommended'],['Cut ties with your former state','Recommended']];
  $('pt-chk').innerHTML=CK.map(([t,n,c])=>`<li class="${c?'now':''}"><i></i><span>${t}<small>${n}</small></span></li>`).join('');
  const lg=document.querySelector('nav .logo').cloneNode(true);lg.removeAttribute('href');$('pt-logo').append(lg);
  const AID=['U.S. driver\'s license','Lease agreement (any country)','Mortgage or deed of trust (any country)','Vehicle registration card','Vehicle insurance policy','Home insurance policy','Voter registration card','None of these'];
@@ -2985,6 +3014,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
 {const q=s=>document.querySelector(s);
  const TD=[['Notarize USPS Form 1583','Required','Lets us receive and scan your mail. Sign it in front of a notary, online or in person.','Continue Form 1583','f1583'],
   ['Set up USPS mail forwarding','Recommended','Your Form 1583 lets us accept your mail, but it doesn\u2019t reroute it. Ask USPS to forward mail from your old address to your private mailbox.','See how','fwd'],
+  ['Read the residential address mail policy','Required','What can be sent to your Florida home address, and what should go to your private mailbox instead.','Read the policy','rmail'],
   ['Sign your membership agreement (and optional lease)','Required','Your membership agreement. If you added the optional residential lease, sign it here too. A lease is extra proof of address and can be your Form 1583 address ID.','Review and sign','lease'],
   ['Sign your Declaration of Domicile','Recommended','A sworn statement that Florida is your permanent home. We prepare it and you file it with the county clerk.','Start my declaration','dod'],
   ['Get your Florida driver\u2019s license','Recommended','New Florida residents switch their license at a tax collector\u2019s office. Bring your ID, Social Security number proof and two proofs of address.','See what to bring','dl'],
@@ -2999,10 +3029,10 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  const draw=()=>{$('td-list').innerHTML=TD.map(([t,tag,ds,btn],i)=>`<li id="td-${i}" class="${st[i].done?'done':''}"><input type="checkbox" aria-label="Mark \u201c${t}\u201d done"${st[i].done?' checked':''} data-i="${i}"><span class="tt">${t}<span class="tg${tag==='Required'?' req':''}">${tag}</span></span><p class="ds">${ds}</p><div class="ac"><button type="button" class="btn ghost" data-a="${i}">${btn}</button>${st[i].note?`<span class="mute" style="font-size:14px">${st[i].note}</span>`:''}</div></li>`).join('');
   const n=st.filter(x=>x.done).length;$('td-sum').textContent=`${n} of ${TD.length} done. Start with the required steps.`;
   document.querySelectorAll('#pt-chk li').forEach((li,i)=>li.classList.toggle('done',!!st[i]?.done))};
- window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTdCodes=TD.map(t=>t[4]);window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
+ window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTdCodes=TD.map(t=>t[4]);window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;if(a.length===TD.length-1){a=a.slice();a.splice(2,0,{done:false,note:''})}a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
-  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
+  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
  $('pt-chk').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=[...li.parentNode.children].indexOf(li);window.ptGo('todo');$('pt-side').classList.remove('open');
   const c=$('td-'+i);c?.scrollIntoView?.({behavior:'smooth'});c?.classList.add('hl');setTimeout(()=>c?.classList.remove('hl'),1600)});
  $('f-review').addEventListener('click',()=>{$('f-notnote').textContent='Preview: your filled-in Form 1583 opens here.'});
@@ -3021,7 +3051,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  $('npv-pre').addEventListener('click',()=>{$('npv-note').textContent='Preview: the full prefilled PDF opens here.'});
  $('npv-go').addEventListener('click',()=>{$('npv').hidden=true;window.nfOK=true;$('f-next').click()});
  $('nfee-in').addEventListener('click',()=>{$('nfee').hidden=true;const r=document.querySelector('[name=f-not][value=person]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));$('f-walk-in').scrollIntoView?.({behavior:'smooth'})});
- ['npv','nfee','nopt','fwd'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
+ ['npv','nfee','nopt','fwd','rmp'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
  {const md=(id,f)=>{const c=()=>{$(id).hidden=true;f?.focus?.()};$(id+'-x').addEventListener('click',c);$(id).addEventListener('click',e=>{if(e.target.id===id)c()});$(id).addEventListener('keydown',e=>{if(e.key==='Escape')c()});return c};
   const noC=md('nopt');$('f-opt').addEventListener('click',()=>{$('nopt-note').textContent='';$('nopt').hidden=false;$('nopt-go').focus()});
   $('nopt-go').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee').hidden=false;$('nfee-ok').focus()});
@@ -3031,6 +3061,9 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   const fwC=md('fwd');window.fwdOpen=()=>{$('fwd').hidden=false;$('fwd-ok').focus()};
   $('fwd-back').addEventListener('click',fwC);$('fwd-ok').addEventListener('click',()=>{fwC();window.tdDone?.(1);window.tdSet?.(1,'Request submitted. Forwarding can take 2 to 3 weeks.')});
   $('f-fwd').addEventListener('click',()=>window.fwdOpen())
+  {const c=md('rmp');window.rmpOpen=()=>{$('rmp').hidden=false;$('rmp-ok').focus()};
+   $('rmp-ok').addEventListener('click',()=>{c();window.tdDone?.(2);window.tdSet?.(2,'Read. Important mail only at your home address.')});
+   $('rmp-addr').addEventListener('click',()=>{c();window.ptGo('address')})}
   {const AD={res:['r1','r2','rc','rs','rz'],mail:['m1','m2','mc','ms','mz']},tx=k=>document.querySelector(`[data-ad="${k}"]`).textContent;
    const full=g=>{const v=AD[g].map(tx);return v[0]+'\n'+v[1]+'\n'+v[2]+', '+v[3]+' '+v[4]};
    const tab=()=>{const m=$('ad-t2').checked;$('ad-res').hidden=m;$('ad-mail').hidden=!m;$('ad-msg').textContent=''};
