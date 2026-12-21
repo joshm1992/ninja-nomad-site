@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Sign-in links (Google, email confirm) arrive with login tokens in the address. Take them out
+   of the address bar and browser history before the page even draws; nnAuth reads them from memory. */
+(()=>{try{const h=location.hash.slice(1),u=new URL(location.href),k=['code','error','error_code','error_description','state'];
+ const inHash=/(^|&)(access_token|refresh_token|error_description|error)=/.test(h),inQuery=k.some(x=>u.searchParams.has(x));
+ if(!inHash&&!inQuery)return;
+ const p=new URLSearchParams(inHash?h:'');k.forEach(x=>{if(u.searchParams.has(x)){if(!p.has(x))p.set(x,u.searchParams.get(x));u.searchParams.delete(x)}});
+ window.__nnLink=p;history.replaceState(null,'',u.pathname+u.search+(inHash?'':location.hash))}catch(e){}})();
+</script>
 <title>Ninja Nomad</title>
 <meta name="claude:search" content="A one-page marketing website for Ninja Nomad, a premium Florida domicile and residency service for digital nomads, expats and location-independent entrepreneurs. Visitors see one premium Florida-only plan with 12-month pricing, a searchable help center, a dismissible founding-member banner, a state income tax savings estimator with an income slider, what is included, how it works, add-ons, a state tax savings estimator, FAQ, a waitlist form, a Get started sign-up and sign-in page with Google or email, and draft Terms of Service and Privacy Policy pages. Tampa Bay, Florida. Deep indigo design with a vermilion accent and an animated illustration of a Florida home at sunset on Tampa Bay, with the downtown skyline, searchlights and minarets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2052,7 +2061,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <ul class="fwd-l">
             <li><b>Use the right address.</b> Forward your mail to your <b>private mailbox</b>, with its PMB number, not to your home address.<span class="fwd-a">[Your name]<br>[Mail center street], Ste ### PMB ####<br>Tampa, FL [ZIP]</span></li>
             <li><b>Do it before you leave the U.S.</b> USPS checks your identity online with a small charge to a U.S. card. Sometimes it asks you to finish at a post office in person.</li>
-            <li><b>Submit it online.</b> <a href="https://moversguide.usps.com/mgo/move-combined-mobile" target="_blank" rel="noopener">Start your USPS change of address here</a>.</li>
+            <li><b>Submit it online.</b> <a href="https://moversguide.usps.com/mgo/disclaimer" target="_blank" rel="noopener" id="fwd-go">Get started here</a> on the official USPS site. On a phone? <a href="https://moversguide.usps.com/mgo/move-combined-mobile" target="_blank" rel="noopener" id="fwd-go-m">Use the mobile version</a>.</li>
             <li><b>Be patient.</b> Forwarding can take 2 to 3 weeks to start. Meanwhile, update your address directly with banks and other senders, since USPS forwarding doesn’t last forever.</li>
           </ul>
           <div style="display:grid;gap:10px;margin-top:18px;max-width:360px;margin-inline:auto">
@@ -2271,8 +2280,8 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
 window.nnAuth=(()=>{
  const SB_URL='https://zocsgrgaxnegecameyrh.supabase.co',SB_KEY='sb_publishable_OM9LuVmGDK6joqtJJm6I_Q_oO5TmL-z';
  const base=location.origin+location.pathname;
- const fromLink=/access_token=|[?&]code=/.test(location.hash+location.search);
- let sb=null;try{sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}})}catch(e){}
+ const link=window.__nnLink||null;try{delete window.__nnLink}catch(e){}const fromLink=!!link;
+ let sb=null;try{sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:false,persistSession:true}})}catch(e){}
  const say=m=>{const b=document.getElementById('sv-msg');if(b){b.style.display='block';b.textContent=m}};
  const flag=v=>{try{v?localStorage.setItem('nn-after','1'):localStorage.removeItem('nn-after')}catch(e){}};
  const flagged=()=>{try{return localStorage.getItem('nn-after')==='1'}catch(e){return false}};
@@ -2294,6 +2303,10 @@ window.nnAuth=(()=>{
   return 'Something went wrong. Please try again.'};
  const down='Sign-in is unavailable right now. Please refresh the page and try again.';
  if(sb)sb.auth.onAuthStateChange((ev,s)=>{if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&(fromLink||flagged()))setTimeout(after,0)});
+ if(link){const at=link.get('access_token'),rt=link.get('refresh_token'),er=link.get('error_description')||link.get('error');
+  const fail=m=>{flag(false);location.hash='start';setTimeout(()=>say(m),60)};
+  if(er)fail(/expired|invalid/i.test(er)?'That sign-in link has expired or was already used. Please log in, or sign up again for a fresh link.':'Sign-in didn\u2019t finish. Please try again.');
+  else if(sb&&at&&rt)sb.auth.setSession({access_token:at,refresh_token:rt}).then(({error})=>{if(error)fail(nice(error))}).catch(()=>fail(down));}
  return{
   client:sb,
   async google(){if(!sb)return say(down);
