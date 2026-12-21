@@ -2062,6 +2062,29 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p class="note" id="nopt-note" role="status" style="margin:8px 0 0"></p>
         </div>
       </div>
+      <div class="mb-back" id="dodm" hidden>
+        <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="dodm-h" style="max-width:600px;position:relative">
+          <button type="button" class="nf-x" id="dodm-x" aria-label="Close">×</button>
+          <p class="ob-n" style="margin:0 0 6px">Optional · Recommended</p>
+          <h2 id="dodm-h" style="margin-top:0">Florida Declaration of Domicile</h2>
+          <p>Florida law lets you file a sworn Declaration of Domicile with the clerk of the county where you live. It’s a formal, public record that Florida is your permanent home and that you intend to keep it that way.</p>
+          <h3 style="margin:20px 0 6px">1. Review your declaration</h3>
+          <p>We fill in Hillsborough County’s form from your answers. Read it carefully before you sign, and make sure every statement is true for you: your Florida home, your intent to make it your permanent home, where you lived before, and any other places you live part of the year.</p>
+          <h3 style="margin:20px 0 6px">2. Sign it in front of a notary</h3>
+          <p>Sign online with our notary partner ($25 per document, a pass-through charge), or download the form and sign it in front of any U.S. notary. Banks like TD Bank often notarize for free.</p>
+          <h3 style="margin:20px 0 6px">3. We file it for you</h3>
+          <p>Once it’s notarized, we send it to the Hillsborough County Clerk in Tampa. <span id="dodm-fee">The clerk’s recording fee is included in your membership.</span></p>
+          <h3 style="margin:20px 0 6px">4. Track it and keep your copy</h3>
+          <p>Your notarized declaration is saved in Documents. We’ll email you as your filing moves along. A “sent to the clerk” notice doesn’t mean it’s recorded yet. Recording times depend on the clerk, so allow up to 8 weeks after your notary session. Once it’s recorded, Documents shows you how to find it in the county’s official records.</p>
+          <p class="ad-wait">The declaration is only one part of your Florida domicile. Your driver’s license, voter registration and taxes each have their own requirements, and they’re all on your to-do list.</p>
+          <div style="display:grid;gap:10px;margin-top:18px;max-width:360px;margin-inline:auto">
+            <button type="button" class="btn" id="dodm-go">Notarize online</button>
+            <button type="button" class="btn ghost" id="dodm-dl">Download the form</button>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin:18px auto 0;max-width:420px;font-weight:400"><input type="checkbox" id="dodm-skip" style="margin-top:4px"> <span>I’ll skip the declaration or file it myself</span></label>
+          <p class="note" id="dodm-msg" role="status" aria-live="polite" style="margin:12px 0 0;text-align:center"></p>
+        </div>
+      </div>
       <div class="mb-back" id="rmp" hidden>
         <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="rmp-h" style="max-width:580px;position:relative">
           <button type="button" class="nf-x" id="rmp-x" aria-label="Close">×</button>
@@ -3035,7 +3058,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTdCodes=TD.map(t=>t[4]);window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;if(a.length===TD.length-1){a=a.slice();a.splice(2,0,{done:false,note:''})}a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
-  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
+  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='dod')return window.dodOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
  $('pt-chk').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=[...li.parentNode.children].indexOf(li);window.ptGo('todo');$('pt-side').classList.remove('open');
   const c=$('td-'+i);c?.scrollIntoView?.({behavior:'smooth'});c?.classList.add('hl');setTimeout(()=>c?.classList.remove('hl'),1600)});
  $('f-review').addEventListener('click',()=>{$('f-notnote').textContent='Preview: your filled-in Form 1583 opens here.'});
@@ -3054,7 +3077,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  $('npv-pre').addEventListener('click',()=>{$('npv-note').textContent='Preview: the full prefilled PDF opens here.'});
  $('npv-go').addEventListener('click',()=>{$('npv').hidden=true;window.nfOK=true;$('f-next').click()});
  $('nfee-in').addEventListener('click',()=>{$('nfee').hidden=true;const r=document.querySelector('[name=f-not][value=person]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));$('f-walk-in').scrollIntoView?.({behavior:'smooth'})});
- ['npv','nfee','nopt','fwd','rmp'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
+ ['npv','nfee','nopt','fwd','rmp','dodm'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
  {const md=(id,f)=>{const c=()=>{$(id).hidden=true;f?.focus?.()};$(id+'-x').addEventListener('click',c);$(id).addEventListener('click',e=>{if(e.target.id===id)c()});$(id).addEventListener('keydown',e=>{if(e.key==='Escape')c()});return c};
   const noC=md('nopt');$('f-opt').addEventListener('click',()=>{$('nopt-note').textContent='';$('nopt').hidden=false;$('nopt-go').focus()});
   $('nopt-go').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee').hidden=false;$('nfee-ok').focus()});
@@ -3067,6 +3090,11 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   {const c=md('rmp');window.rmpOpen=()=>{$('rmp').hidden=false;$('rmp-ok').focus()};
    $('rmp-ok').addEventListener('click',()=>{c();window.tdDone?.(2);window.tdSet?.(2,'Read. Important mail only at your home address.')});
    $('rmp-addr').addEventListener('click',()=>{c();window.ptGo('address')})}
+  {const c=md('dodm'),I=window.nnTdCodes.indexOf('dod'),SK='Skipped, or filing it myself.',m=t=>{$('dodm-msg').textContent=t};
+   window.dodOpen=()=>{const t=window.nnTd.get()[I];$('dodm-skip').checked=!!t.done&&t.note===SK;m('');$('dodm').hidden=false;$('dodm-go').focus()};
+   $('dodm-go').addEventListener('click',()=>{m('Preview: your online notary session for the declaration opens here ($25 per document, a pass-through charge).');window.tdSet?.(I,'Notary session started.')});
+   $('dodm-dl').addEventListener('click',()=>{window.open('declaration-of-domicile-sample.pdf','_blank','noopener');m('A sample opened in a new tab. Yours is filled in with your details. After a notary signs it, upload it in Documents.')});
+   $('dodm-skip').addEventListener('change',e=>{const on=e.target.checked,t=window.nnTd.get();t[I]={done:on,note:on?SK:''};window.nnTd.set(t);m(on?'Got it. We\u2019ve marked this step done.':'')})}
   {const AD={res:['r1','r2','rc','rs','rz'],mail:['m1','m2','mc','ms','mz']},tx=k=>document.querySelector(`[data-ad="${k}"]`).textContent;
    const full=g=>{const v=AD[g].map(tx);return v[0]+'\n'+v[1]+'\n'+v[2]+', '+v[3]+' '+v[4]};
    const tab=()=>{const m=$('ad-t2').checked;$('ad-res').hidden=m;$('ad-mail').hidden=!m;$('ad-msg').textContent=''};
