@@ -653,6 +653,7 @@ body.portal .ic-btn{display:grid}
 .tip-t{display:none;position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,80vw);background:#fffdf3;border:1.5px solid #f2d200;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;font-style:normal;color:var(--ink,#1b2a2f);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .tip-t::before{content:"";position:absolute;top:-8px;left:22px;width:12px;height:12px;background:#fffdf3;border-left:1.5px solid #f2d200;border-top:1.5px solid #f2d200;transform:rotate(45deg)}
 .tip:hover .tip-t,.tip-b:focus-visible+.tip-t,.tip.on .tip-t{display:block}
+.ins-med{margin-top:18px;background:#e8f3f3;border-radius:12px;padding:12px 16px}.ins-med summary{font-weight:600;cursor:pointer}.ins-med ul{padding-left:20px;display:grid;gap:8px}
 .fin-ck{display:grid;gap:10px;margin-top:20px}.fin-ck label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0}.fin-ck input{margin-top:4px}
 #pv-address .pl-tog{margin:0 0 20px}
 .ad-sample{font-size:13px;color:var(--mute,#5b6b70);margin:-4px 0 14px}
@@ -1888,7 +1889,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
         <div class="v-step" data-v="0">
           <h2 style="margin-top:0" id="v-introh">Do you plan to register a vehicle in Florida?</h2>
           <p>We handle the Florida title and registration paperwork for you, including vehicles you’re bringing in from another state.</p>
-          <p id="v-feeline">Help with registering your vehicles is included in your membership, for as many vehicles as you like. Florida’s own title, registration and tag fees still apply.</p>
+          <p id="v-feeline">Help with registering your vehicles is part of your membership. You pay any other costs along the way, such as Florida’s title, registration and tag fees, insurance, notary fees or shipping.</p>
           <p>The last step is usually done in person at a county tax collector’s office. You can do it on the same visit as your Florida driver’s license.</p>
           <p>We’re here to make it easy.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" id="v-start">Register a vehicle</button><button type="button" class="btn ghost" id="v-none">I don’t have a vehicle</button></div>
@@ -2070,6 +2071,35 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p class="note" id="nopt-note" role="status" style="margin:8px 0 0"></p>
         </div>
       </div>
+      <div class="mb-back" id="insm" hidden>
+        <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="insm-h" style="max-width:600px;position:relative">
+          <button type="button" class="nf-x" id="insm-x" aria-label="Close">×</button>
+          <p class="ob-n" style="margin:0 0 6px">Recommended</p>
+          <h2 id="insm-h" style="margin-top:0">Health insurance</h2>
+          <p>Many U.S. health plans don’t cover care abroad, emergency evacuation or long stays overseas. Without the right coverage, you could face surprise medical bills or limited access to good care while you travel.</p>
+          <h3 style="margin:20px 0 8px">Check that your current plan covers you</h3>
+          <ul class="fwd-l">
+            <li><b>If it does:</b> update your address with your insurer to your Florida residential address.</li>
+            <li><b>If it doesn’t, or you’re not sure:</b> <a href="#portal" id="ins-call">book a free call</a> with our team. We’ll talk through your options for health, travel and life coverage abroad.</li>
+          </ul>
+          <details class="ins-med"><summary>Retired and on Medicare?</summary>
+            <p>Medicare generally doesn’t pay for care outside the U.S. A few things to know before you go:</p>
+            <ul>
+              <li><b>Part B:</b> if you drop it and sign up again later, you may pay a late enrollment penalty of 10% for each full year you went without it, for as long as you have Part B. Many retirees keep it so they’re covered when they come back.</li>
+              <li><b>Medicare Advantage and Part D</b> plans are tied to where you live. Moving your address to Florida can mean choosing a new plan. A move usually opens a special enrollment period.</li>
+              <li><b>Medigap:</b> some Medigap plans pay part of emergency care during the first 60 days of a trip abroad, up to a lifetime limit.</li>
+              <li>Update your address with Social Security, which handles Medicare records.</li>
+            </ul>
+            <p class="mute" style="font-size:14px">General information, not insurance advice. Check your own plan or ask us on a call.</p>
+          </details>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-weight:400"><input type="checkbox" id="ins-done" style="margin-top:4px"> <span>My coverage is sorted and my insurer has my Florida address</span></label>
+          <p class="note" id="ins-msg" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+          <div style="display:grid;gap:10px;margin-top:16px;max-width:360px;margin-inline:auto">
+            <button type="button" class="btn" id="insm-ok">Done</button>
+            <button type="button" class="btn ghost" id="insm-addr">Copy my residential address</button>
+          </div>
+        </div>
+      </div>
       <div class="mb-back" id="finm" hidden>
         <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="finm-h" style="max-width:580px;position:relative">
           <button type="button" class="nf-x" id="finm-x" aria-label="Close">×</button>
@@ -2175,7 +2205,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
       <div class="mb-back" id="vfee" hidden>
         <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="vfee-h" style="max-width:440px;text-align:center">
           <h2 id="vfee-h" style="margin-top:0">Vehicle registration help</h2>
-          <p id="vfee-p">Included in your membership. You won’t pay us anything extra for this vehicle. Florida’s own title and registration fees still apply.</p>
+          <p id="vfee-p">Our help is part of your membership. You pay any other costs, such as Florida’s title, registration and tag fees, insurance, notary fees or shipping.</p>
           <button type="button" class="btn" id="vfee-ok">Continue</button>
         </div>
       </div>
@@ -3087,7 +3117,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTdCodes=TD.map(t=>t[4]);window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;if(a.length===TD.length-1){a=a.slice();a.splice(2,0,{done:false,note:''})}a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
-  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='dod')return window.dodOpen();if(k==='bank'||k==='ties')return window.finOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
+  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='dod')return window.dodOpen();if(k==='bank'||k==='ties')return window.finOpen();if(k==='ins')return window.insOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
  $('pt-chk').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=[...li.parentNode.children].indexOf(li);window.ptGo('todo');$('pt-side').classList.remove('open');
   const c=$('td-'+i);c?.scrollIntoView?.({behavior:'smooth'});c?.classList.add('hl');setTimeout(()=>c?.classList.remove('hl'),1600)});
  $('f-review').addEventListener('click',()=>{$('f-notnote').textContent='Preview: your filled-in Form 1583 opens here.'});
@@ -3106,7 +3136,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  $('npv-pre').addEventListener('click',()=>{$('npv-note').textContent='Preview: the full prefilled PDF opens here.'});
  $('npv-go').addEventListener('click',()=>{$('npv').hidden=true;window.nfOK=true;$('f-next').click()});
  $('nfee-in').addEventListener('click',()=>{$('nfee').hidden=true;const r=document.querySelector('[name=f-not][value=person]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));$('f-walk-in').scrollIntoView?.({behavior:'smooth'})});
- ['npv','nfee','nopt','fwd','rmp','dodm','finm'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
+ ['npv','nfee','nopt','fwd','rmp','dodm','finm','insm'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
  {const md=(id,f)=>{const c=()=>{$(id).hidden=true;f?.focus?.()};$(id+'-x').addEventListener('click',c);$(id).addEventListener('click',e=>{if(e.target.id===id)c()});$(id).addEventListener('keydown',e=>{if(e.key==='Escape')c()});return c};
   const noC=md('nopt');$('f-opt').addEventListener('click',()=>{$('nopt-note').textContent='';$('nopt').hidden=false;$('nopt-go').focus()});
   $('nopt-go').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee').hidden=false;$('nfee-ok').focus()});
@@ -3119,6 +3149,12 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   {const c=md('rmp');window.rmpOpen=()=>{$('rmp').hidden=false;$('rmp-ok').focus()};
    $('rmp-ok').addEventListener('click',()=>{c();window.tdDone?.(2);window.tdSet?.(2,'Read. Important mail only at your home address.')});
    $('rmp-addr').addEventListener('click',()=>{c();window.ptGo('address')})}
+  {const c=md('insm'),I=window.nnTdCodes.indexOf('ins'),m=t=>{$('ins-msg').textContent=t};
+   window.insOpen=()=>{$('ins-done').checked=!!window.nnTd.get()[I].done;m('');$('insm').hidden=false;$('insm-ok').focus()};
+   $('ins-call').addEventListener('click',e=>{e.preventDefault();m('Preview: our booking calendar opens here. Until then, message us on WhatsApp or email info@ninjanomad.co to set up a call.')});
+   $('ins-done').addEventListener('change',e=>{const t=window.nnTd.get(),on=e.target.checked;t[I]={done:on,note:on?'Coverage checked.':''};window.nnTd.set(t)});
+   $('insm-ok').addEventListener('click',c);
+   $('insm-addr').addEventListener('click',()=>{c();window.ptGo('address');$('ad-t1').click();document.querySelector('#ad-res .ad-all')?.click()})}
   {const c=md('finm'),C=window.nnTdCodes,B=C.indexOf('bank'),Tz=C.indexOf('ties'),tw=$('fin-tipb').parentNode;
    const tip=o=>{tw.classList.toggle('on',o);$('fin-tipb').setAttribute('aria-expanded',o)};
    $('fin-tipb').addEventListener('click',e=>{e.stopPropagation();tip(!tw.classList.contains('on'))});
