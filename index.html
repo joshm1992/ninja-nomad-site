@@ -648,6 +648,17 @@ body.portal .ic-btn{display:grid}
 .np-file{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:.9em;flex-wrap:wrap}
 .f-biz{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .st-tabs{margin:0 0 18px}
+#pv-address .pl-tog{margin:0 0 20px}
+.ad-sample{font-size:13px;color:var(--mute,#5b6b70);margin:-4px 0 14px}
+.ad-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.ad-h h3{margin:0}
+.ad-box{background:#e8f3f3;border-radius:18px;padding:18px;margin-top:14px;display:grid;gap:12px}@media(max-width:600px){.ad-box{padding:12px;margin-inline:-6px}.ad-alt{padding:12px}}
+.ad-f{display:grid;gap:5px}.ad-l{font-size:14px;font-weight:600}
+.ad-v{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 8px 10px 14px;min-height:48px;font-size:16px;overflow-wrap:anywhere}
+.ad-cp{display:inline-flex;align-items:center;gap:6px;flex:none;border:0;background:transparent;color:var(--ind);border-radius:10px;padding:8px;min-width:40px;min-height:40px;justify-content:center;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.ad-cp:hover{background:var(--bg)}.ad-cp:focus-visible{outline:3px solid var(--red);outline-offset:2px}.ad-cp.ok{color:#1f7a4d}
+.ad-all{border:1.5px solid var(--line);padding:6px 12px}
+.ad-alt{background:#fff;border-radius:12px;padding:14px 16px;font-size:15px}.ad-alt p{margin:8px 0 12px}
+.ad-wait{background:#fff6dd;border-radius:12px;padding:10px 14px;font-size:15px}
 .st-tabs label{margin:0}
 .st-h{margin:10px 0 0;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .st-sw{display:flex;align-items:flex-start;gap:12px;font-weight:500;margin:0;cursor:pointer;flex-wrap:wrap}
@@ -1822,7 +1833,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p><b>Check every detail before you sign.</b><br>Make sure your name, addresses and ID details are right. If something is wrong, fix it in <a href="#portal" id="f-6set">Settings</a> and we’ll regenerate the form <b>before</b> you start. Regenerating cancels any notary session already open.</p>
           <button type="button" class="btn ghost" id="f-review">Review my Form 1583 (PDF)</button>
           <p class="note" id="f-notnote" role="status" style="margin:6px 0 0"></p>
-          <p>Once your Form 1583 is notarized, your Mail and My address pages and the rest of your documents unlock in your dashboard.</p>
+          <p>Once your Form 1583 is notarized, your Mail page, your mailing address and the rest of your documents unlock in your dashboard.</p>
           <h3 style="margin:22px 0 4px">How do you want to notarize?</h3>
           <div class="f-opts" style="margin-top:8px">
             <label><input type="radio" name="f-not" value="online" checked> <span><b>Online notary</b> <span class="mute">· a short video call from anywhere · $25 per document, a pass-through charge</span></span></label>
@@ -2108,6 +2119,43 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <div class="me-tel"><input id="iv-link" type="text" readonly><button type="button" class="btn" id="iv-copy">Copy</button></div>
           <p class="note" id="iv-copied" role="status" style="margin:6px 0 0"></p>
         </div>
+      </div>
+     </div>
+     <div id="pv-address" hidden>
+      <div class="pt-card">
+        <h2 style="margin-top:0">My address</h2>
+        <p class="ad-sample">Sample addresses shown. Your real addresses appear here once you sign up.</p>
+        <div class="pl-tog st-tabs" role="radiogroup" aria-label="Which address"><label><input type="radio" name="ad-tab" id="ad-t1" checked><span>Residential</span></label><label><input type="radio" name="ad-tab" id="ad-t2"><span>Mailing</span></label></div>
+        <div id="ad-res">
+          <div class="ad-h"><h3>My residential address</h3><button type="button" class="ad-cp ad-all" data-cp="res" aria-label="Copy the whole residential address"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>Copy all</span></button></div>
+          <p><b>Don’t send everyday mail here.</b></p>
+          <p>This is your Florida home address. Use it whenever a form asks for your <b>residential</b> or <b>physical</b> address, for example your driver’s license, voter registration, Declaration of Domicile, banks and brokerages, payroll, health insurance, taxes and vehicle registration. When the same form asks for a mailing address, give your mailing address instead.</p>
+          <p>For everything else, use your mailing address. Never use this address publicly, such as on a website, social media or a Google Business listing.</p>
+          <p>Important documents and packages of a reasonable size can come here. We hold packages for up to 45 days. Letters sent here are taken to our mail center to be scanned, so allow a few extra days before they show up in your account.</p>
+          <div class="ad-box"><div class="ad-f"><span class="ad-l">Street address 1</span><div class="ad-v"><span data-ad="r1">1234 Example Street</span><button type="button" class="ad-cp" data-cp="r1" aria-label="Copy street address 1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">Street address 2</span><div class="ad-v"><span data-ad="r2">Unit B</span><button type="button" class="ad-cp" data-cp="r2" aria-label="Copy street address 2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">City</span><div class="ad-v"><span data-ad="rc">Tampa</span><button type="button" class="ad-cp" data-cp="rc" aria-label="Copy city"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">State</span><div class="ad-v"><span data-ad="rs">FL</span><button type="button" class="ad-cp" data-cp="rs" aria-label="Copy state"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">ZIP code</span><div class="ad-v"><span data-ad="rz">33600</span><button type="button" class="ad-cp" data-cp="rz" aria-label="Copy zip code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div>
+            <div class="ad-alt"><b>Other ways to write it:</b>
+              <p>1234 Example Street Unit B<br>Tampa, FL 33600</p>
+              <p>1234 Example Street #B<br>Tampa, FL 33600</p>
+            </div>
+          </div>
+        </div>
+        <div id="ad-mail" hidden>
+          <div class="ad-h"><h3>My mailing address</h3><button type="button" class="ad-cp ad-all" data-cp="mail" aria-label="Copy the whole mailing address"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>Copy all</span></button></div>
+          <p>Your private mailbox at our mail center in central Tampa. Use it for all your everyday mail: letters, statements, bills and anything that isn’t tied to your home address. We scan the envelopes and you choose what to open, scan, forward or shred.</p>
+          <p class="ad-wait" id="ad-wait">Start using this address once your Form 1583 is notarized. Until then, USPS doesn’t let us accept mail for you.</p>
+          <p>Always put your full name, or your business name, on the first line.</p>
+          <div class="ad-box"><div class="ad-f"><span class="ad-l">Street address 1</span><div class="ad-v"><span data-ad="m1">100 Example Avenue Ste 200</span><button type="button" class="ad-cp" data-cp="m1" aria-label="Copy street address 1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">Street address 2</span><div class="ad-v"><span data-ad="m2">PMB 1001</span><button type="button" class="ad-cp" data-cp="m2" aria-label="Copy street address 2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">City</span><div class="ad-v"><span data-ad="mc">Tampa</span><button type="button" class="ad-cp" data-cp="mc" aria-label="Copy city"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">State</span><div class="ad-v"><span data-ad="ms">FL</span><button type="button" class="ad-cp" data-cp="ms" aria-label="Copy state"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div><div class="ad-f"><span class="ad-l">ZIP code</span><div class="ad-v"><span data-ad="mz">33600</span><button type="button" class="ad-cp" data-cp="mz" aria-label="Copy zip code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></div></div>
+            <div class="ad-alt"><b>For USPS mail forwarding, enter the street address like this:</b>
+              <p>100 Example Avenue Ste 200<br>PMB 1001</p>
+              <button type="button" class="btn ghost" id="ad-fwd" style="margin:2px 0 12px">How to set up USPS forwarding</button>
+              <b>Other ways to write it for everyday use:</b>
+              <p>100 Example Avenue<br>Ste 200-1001<br>Tampa, FL 33600</p>
+              <p>100 Example Avenue Ste 200<br>#1001<br>Tampa, FL 33600</p>
+              <p>100 Example Avenue<br>Ste 200 PMB 1001<br>Tampa, FL 33600</p>
+            </div>
+          </div>
+        </div>
+        <p class="note" id="ad-msg" role="status" aria-live="polite" style="margin:10px 0 0"></p>
       </div>
      </div>
      <div id="pv-docs" hidden>
@@ -2677,7 +2725,7 @@ $('al-list').addEventListener('click',e=>{const b=e.target.closest('button[data-
 {const D=[['Upload your ID','A passport or driver\'s license with a photo, plus a second ID. Takes about 2 minutes.'],['Sign your membership agreement','We send it by email for e-signature, along with the optional lease if you added one. Your Florida address is ready the same day.'],['Notarize your USPS Form 1583','We prefill it. You sign it on a short video call with an online notary ($25 per document) or with any notary in person.'],['Start your Florida checklist','Driver\'s license, voter registration, Declaration of Domicile and cutting ties with your former state, step by step.']];
  $('done').innerHTML=D.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}
 $('done-go').addEventListener('click',()=>{location.hash='portal'});
-{const SHORT={todo:'To-do',mail:'Mail',address:'Address',vehicles:'Vehicles',family:'Family',docs:'Docs',settings:'Settings',help:'Help'};const NAV=[['todo','To-do',0],['mail','Mail',1],['address','My address',1],['vehicles','Vehicles',0],['family','Family and invites',0],['docs','Documents',0],['settings','Settings',0],['help','Help',0]];
+{const SHORT={todo:'To-do',mail:'Mail',address:'Address',vehicles:'Vehicles',family:'Family',docs:'Docs',settings:'Settings',help:'Help'};const NAV=[['todo','To-do',0],['mail','Mail',1],['address','My address',0],['vehicles','Vehicles',0],['family','Family and invites',0],['docs','Documents',0],['settings','Settings',0],['help','Help',0]];
  const ICO={todo:'M9 11l3 3 8-8 M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',mail:'M3 6h18v12H3z M3 7l9 6 9-6',address:'M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',vehicles:'M5 16h14v-4l-2-5H7l-2 5z M5 16v2 M19 16v2 M8 13h.01 M16 13h.01',family:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.5 3-6 7-6s7 2.5 7 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14c2.5.7 4 2.8 4 6',docs:'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 2v3 M12 19v3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M2 12h3 M19 12h3 M4.9 19.1L7 17 M17 7l2.1-2.1',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01'};
  $('pt-nav').innerHTML=NAV.map(([k,t,l],i)=>`<a href="#portal" data-k="${k}" title="${t}${l?' (after Form 1583)':''}" class="${i?'':'on'}${l?' lock':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg><span class="t">${t}</span><span class="ts" aria-hidden="true">${SHORT[k]}</span>${l?'<small>After 1583</small>':''}</a>`).join('');
  const CK=[['Notarize USPS Form 1583','Required',1],['Set up USPS mail forwarding','Recommended'],['Sign your membership agreement (and optional lease)','Required'],['Sign your Declaration of Domicile','Recommended'],['Get your Florida driver\'s license','Recommended'],['Register to vote in Florida','Optional, if eligible'],['Register your vehicles in Florida','Optional'],['Update your banks and cards','Recommended'],['Update your insurance','Recommended'],['File IRS Form 8822','Recommended'],['Cut ties with your former state','Recommended']];
@@ -2735,8 +2783,8 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
    if(!$('f-a1').value.trim()&&$('ad-1').value.trim()){$('f-a1').value=$('ad-1').value;$('f-a2').value=$('ad-2').value;$('f-city').value=$('ad-city').value;$('f-co').value=$('ad-co').value;fAd();$('f-st').value=$('ad-st').value;$('f-prov').value=$('ad-prov').value;$('f-zip').value=$('ad-zip').value}}};
 }
 {const q=s=>document.querySelector(s);
- window.ptGo=k=>{const V=['todo','settings','vehicles','family','docs','billing'];if(!V.includes(k))k='todo';V.forEach(v=>$('pv-'+v).hidden=v!==k);
-  document.querySelectorAll('#pt-nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===k));$('pt-crumb').textContent={todo:'To-do',settings:'Settings',vehicles:'Vehicles',family:'Family and invites',docs:'Documents',billing:'Settings › Billing'}[k];if(k==='billing'){document.querySelectorAll('#pt-nav a').forEach(x=>x.classList.toggle('on',x.dataset.k==='settings'));window.blDraw?.()}if(k==='docs')window.dcDraw?.();if(k==='settings')stFill();window.scrollTo(0,0)};
+ window.ptGo=k=>{const V=['todo','settings','vehicles','family','docs','billing','address'];if(!V.includes(k))k='todo';V.forEach(v=>$('pv-'+v).hidden=v!==k);
+  document.querySelectorAll('#pt-nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===k));$('pt-crumb').textContent={todo:'To-do',settings:'Settings',vehicles:'Vehicles',family:'Family and invites',docs:'Documents',billing:'Settings › Billing',address:'My address'}[k];if(k==='address')window.adDraw?.();if(k==='billing'){document.querySelectorAll('#pt-nav a').forEach(x=>x.classList.toggle('on',x.dataset.k==='settings'));window.blDraw?.()}if(k==='docs')window.dcDraw?.();if(k==='settings')stFill();window.scrollTo(0,0)};
  ['st-cc','st-ecc','mb-cc'].forEach(i=>$(i).innerHTML=$('me-cc').innerHTML);['st-co','st-fco'].forEach(i=>$(i).innerHTML=$('cit').innerHTML);
  $('mb-st').insertAdjacentHTML('beforeend',STATES.map(x=>`<option>${x}</option>`).join(''));
  let filled=false;
@@ -2982,7 +3030,17 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   $('nopt-in').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee-in').click()});
   const fwC=md('fwd');window.fwdOpen=()=>{$('fwd').hidden=false;$('fwd-ok').focus()};
   $('fwd-back').addEventListener('click',fwC);$('fwd-ok').addEventListener('click',()=>{fwC();window.tdDone?.(1);window.tdSet?.(1,'Request submitted. Forwarding can take 2 to 3 weeks.')});
-  $('f-fwd').addEventListener('click',()=>window.fwdOpen())}
+  $('f-fwd').addEventListener('click',()=>window.fwdOpen())
+  {const AD={res:['r1','r2','rc','rs','rz'],mail:['m1','m2','mc','ms','mz']},tx=k=>document.querySelector(`[data-ad="${k}"]`).textContent;
+   const full=g=>{const v=AD[g].map(tx);return v[0]+'\n'+v[1]+'\n'+v[2]+', '+v[3]+' '+v[4]};
+   const tab=()=>{const m=$('ad-t2').checked;$('ad-res').hidden=m;$('ad-mail').hidden=!m;$('ad-msg').textContent=''};
+   $('ad-t1').addEventListener('change',tab);$('ad-t2').addEventListener('change',tab);
+   const put=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
+   $('pv-address').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const k=b.dataset.cp,t=AD[k]?full(k):tx(k);
+    const ok=await put(t);$('ad-msg').textContent=ok?'Copied: '+t.replace(/\n/g,', '):'Couldn\u2019t copy. Press and hold the text to copy it instead.';
+    if(ok){b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1500)}});
+   $('ad-fwd').addEventListener('click',()=>window.fwdOpen());
+   window.adDraw=()=>{const d=window.nnTd?.get()?.[0]?.done;$('ad-wait').hidden=!!d}}}
  $('f-6set').addEventListener('click',e=>{e.preventDefault();window.ptGo?.('settings')});
  $('f-todo').addEventListener('click',()=>$('td-card').scrollIntoView?.({behavior:'smooth'}));
  draw();
