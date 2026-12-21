@@ -2764,11 +2764,11 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
    d.innerHTML=`<h2 style="margin:0">Vehicle</h2><div class="vt"><span class="vn"></span><span class="v-st${x.st.startsWith('Ready')?' ok':''}">${x.st.startsWith('Ready')?'\u2705 ':'\u23f3 '}${x.st}</span></div><div class="ob-nav" style="justify-content:flex-start"><button type="button" class="btn">Edit</button><button type="button" class="btn ghost v-del">Delete</button></div>`;
    d.querySelector('.vn').textContent=x.name;const[be,bd]=d.querySelectorAll('button');
    be.addEventListener('click',()=>{vEdit=x.id;vSnapIn(x.snap);vs=1;vShow();$('v-card').scrollIntoView?.()});
-   bd.addEventListener('click',()=>{if(bd.dataset.sure){VEH.splice(VEH.indexOf(x),1);vCards()}else{bd.dataset.sure=1;bd.textContent='Yes, delete it'}});$('v-cards').append(d)});
+   bd.addEventListener('click',()=>{if(bd.dataset.sure){(window.nnVehGone=window.nnVehGone||[]).push(x.sid);VEH.splice(VEH.indexOf(x),1);vCards()}else{bd.dataset.sure=1;bd.textContent='Yes, delete it'}});$('v-cards').append(d)});
   $('v-introh').textContent=VEH.length?'Register another vehicle':'Register your vehicles in Florida';$('v-start').textContent=VEH.length?'Register another vehicle':'Register a vehicle'};
  const vSave=st=>{const name=`${v('v-year')} ${v('v-make')} ${v('v-model')}`.trim();let x=VEH.find(y=>y.id===vEdit);
   if(!x){x={id:Date.now()+Math.random()};VEH.push(x);vEdit=x.id}Object.assign(x,{name,st,snap:vSnap()});vCards()};
- window.nnVeh={get:()=>{const m=vFields().map(e=>/^v-(2?dl|lacct)$/.test(e.id));return VEH.map(x=>({id:x.id,name:x.name,st:x.st,snap:(x.snap||[]).map((v,i)=>m[i]?'':v)}))},set:a=>{if(!Array.isArray(a)||!a.length)return;VEH.splice(0,VEH.length,...a);vCards()}};
+ window.nnVeh={get:()=>{const m=vFields().map(e=>/^v-(2?dl|lacct)$/.test(e.id));return VEH.map(x=>({id:x.id,sid:x.sid,name:x.name,st:x.st,snap:(x.snap||[]).map((v,i)=>m[i]?'':v)}))},set:a=>{if(!Array.isArray(a)||!a.length)return;VEH.splice(0,VEH.length,...a);vCards()}};
  const COL=['Black','White','Silver','Gray','Blue','Red','Green','Brown','Beige','Gold','Orange','Yellow','Purple','Maroon','Tan','Other'];
  $('v-c1').innerHTML='<option value="">Choose a color</option>'+COL.map(c=>`<option>${c}</option>`).join('');$('v-c2').innerHTML='<option value="">None</option>'+COL.map(c=>`<option>${c}</option>`).join('');
  $('v-prev').insertAdjacentHTML('beforeend',STATES.filter(x=>x!=='Florida').map(x=>`<option>${x}</option>`).join('')+'<option>Outside the U.S.</option>');
@@ -2933,7 +2933,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  const draw=()=>{$('td-list').innerHTML=TD.map(([t,tag,ds,btn],i)=>`<li id="td-${i}" class="${st[i].done?'done':''}"><input type="checkbox" aria-label="Mark \u201c${t}\u201d done"${st[i].done?' checked':''} data-i="${i}"><span class="tt">${t}<span class="tg${tag==='Required'?' req':''}">${tag}</span></span><p class="ds">${ds}</p><div class="ac"><button type="button" class="btn ghost" data-a="${i}">${btn}</button>${st[i].note?`<span class="mute" style="font-size:14px">${st[i].note}</span>`:''}</div></li>`).join('');
   const n=st.filter(x=>x.done).length;$('td-sum').textContent=`${n} of ${TD.length} done. Start with the required steps.`;
   document.querySelectorAll('#pt-chk li').forEach((li,i)=>li.classList.toggle('done',!!st[i]?.done))};
- window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
+ window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTdCodes=TD.map(t=>t[4]);window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
   if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
@@ -3024,7 +3024,7 @@ route();
 try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('hero-art').pauseAnimations()}catch(e){}
 
 tsInit();setTerm(1);
-/* Saves sign-up and Form 1583 answers as you go: in this browser right away, and to your Ninja Nomad account (Supabase) when you're logged in, so they reload on any device. ID numbers, passwords and codes are never saved here. */
+/* Saves sign-up and Form 1583 answers as you go: in this browser right away, and to your Ninja Nomad account when you're logged in (Supabase functions nn_save_my_draft plus the nn_save_my_ and nn_set_my_ record functions), so they reload on any device. ID numbers, passwords and codes are never saved here. */
 {const AREAS=['#ob-form','#f-card','#pv-settings'],SKIP=/^(f-idn|sv-|mfa)|idn$|-code$|-pw$|password|ssn|cvc|otp|search/i;
  const ADD={kid:'kids-add',adl:'adl-add',bx:'biz-more',al:'al-add'},EXTRA={f:'nnF',biz:'nnBiz',veh:'nnVeh',ppl:'nnPeople',td:'nnTd'};
  const sb=()=>window.nnAuth&&window.nnAuth.client;let uid=null,tmr=null,ready=false;
@@ -3035,7 +3035,7 @@ tsInit();setTerm(1);
   return{v,x,step:typeof obStep==='number'?obStep:1,at:Date.now()}};
  const readLocal=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
  const save=()=>{if(!ready)return;const d=collect();try{localStorage.setItem(key(),JSON.stringify(d))}catch(e){}
-  clearTimeout(tmr);if(uid&&sb())tmr=setTimeout(()=>sb().auth.updateUser({data:{nn_draft:d}}).catch(()=>{}),1500)};
+  clearTimeout(tmr);if(uid&&sb())tmr=setTimeout(()=>{sb().rpc('nn_save_my_draft',{p_data:d}).then(r=>{if(r.error)console.warn('draft save',r.error.message)});syncRec()},1500)};
  const ensure=id=>{const m=/^(kid|adl|bx|al)-/.exec(id);if(!m||document.getElementById(id))return;const b=document.getElementById(ADD[m[1]]);for(let n=0;n<8&&b&&!document.getElementById(id);n++)b.click()};
  const apply=d=>{if(!d||!d.v)return;ready=false;const pass=()=>{const fire=e=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
   for(const[k,val]of Object.entries(d.v)){if(k.startsWith('r:')){const e=document.querySelector(`input[type=radio][name="${CSS.escape(k.slice(2))}"][value="${CSS.escape(val)}"]`);if(e&&!e.checked){e.checked=true;fire(e)}}
@@ -3044,15 +3044,72 @@ tsInit();setTerm(1);
   if(d.x)for(const k of['biz','veh','ppl','td','f']){const h=window[EXTRA[k]];if(h&&d.x[k]!=null)try{h.set(d.x[k])}catch(e){}}
   pass();
   if(typeof obStep==='number'&&d.step>1&&d.step<=OB_TOTAL){obStep=d.step;obShow()}ready=true};
+ let acct=null,recT=null;const last={};
+ const ST2={Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+ const st2=v=>{v=String(v||'').trim();return /^[A-Z]{2}$/.test(v)?v:ST2[v]||null};
+ const val=id=>{const e=document.getElementById(id);return e?String(e.value||'').trim():''},chk=id=>!!document.getElementById(id)?.checked,rad=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';
+ const co2=id=>{const v=val(id);return /^[A-Z]{2}$/.test(v)?v:null};
+ const e164=(ccId,telId)=>{const d=val(telId).replace(/\D/g,'');if(d.length<6)return null;const o=document.getElementById(ccId)?.selectedOptions?.[0];const cc=((o&&o.textContent.match(/\+\d+/))||['+1'])[0];return cc+d.replace(/^0+/,'')};
+ const nz=v=>v===''?null:v;
+ const call=async(part,fn,args)=>{const j=JSON.stringify(args);if(last[part]===j)return;last[part]=j;const r=await sb().rpc(fn,args);if(r.error)console.warn(fn,r.error.message);return r};
+ const IDS={hh:{},ent:{}},hk=h=>[h.first_name,h.last_name].join('|').toLowerCase().trim(),ek=e=>String(e.legal_name||'').toLowerCase().trim();
+ const keep=(kind,list)=>{if(Array.isArray(list))for(const x of list)if(x&&x.id)IDS[kind][kind==='hh'?hk(x):ek(x)]=x.id};
+ const rows=list=>[...document.querySelectorAll(list)];
+ const syncRec=()=>{clearTimeout(recT);recT=setTimeout(()=>syncNow().catch(e=>console.warn('sync',e&&e.message)),2500)};
+ const syncNow=async()=>{if(!uid||!sb())return;const T=[];
+  // profile
+  const fn=val('st-first')||val('me-first'),ln=val('st-last')||val('me-last');
+  if(fn&&ln)T.push(call('profile','nn_save_my_profile',{p_first_name:fn,p_middle_name:nz(val('st-mid')||val('me-mid')),p_last_name:ln,p_phone_e164:e164('st-cc','st-tel')||e164('me-cc','me-tel'),p_citizenship:co2('cit')}));
+  // onboarding questionnaire
+  {const yes=chk('d183-yes'),no=chk('d183-no'),inc=parseInt(val('tx-inc').replace(/\D/g,''),10),sav=parseInt((document.getElementById('tx-net')?.textContent||'').replace(/[^\d]/g,''),10);
+   if(yes||no)T.push(call('onb','nn_save_my_onboarding',{p:{over_183_days_state:yes?st2(val('d183-state')):null,prior_state:st2(val('tx-st')),filing_status:val('tx-fs')==='j'?'married_joint':'single',
+    est_income_cents:inc>0?inc*100:null,est_tax_saved_cents:sav>0?sav*100:null,persona:nz(rad('who')),persona_other:rad('who')==='other'?nz(val('who-txt')):null,
+    goals:[...document.querySelectorAll('input[name=goal]:checked')].map(e=>e.value),heard_from:nz(rad('hear')),completed:typeof obStep==='number'&&obStep>=OB_TOTAL}}))}
+  // addresses
+  const addr=(p1,p2,c,r,z,co)=>({line1:val(p1),line2:nz(val(p2)),city:val(c),region:nz(r),postal_code:nz(val(z)),country:co2(co)||'US'});
+  if(val('ad-1')&&val('ad-city')){const a=addr('ad-1','ad-2','ad-city',val('ad-co')==='US'?(st2(val('ad-st'))||val('ad-st')):val('ad-prov'),'ad-zip','ad-co');T.push(call('a_last','nn_save_my_address',{p_kind:'last_permanent',p:a}));
+   const fw=rad('fw');if(fw==='same')T.push(call('a_fw','nn_save_my_address',{p_kind:'forwarding',p:a}));
+   else if(fw==='other'&&val('fw-1')&&val('fw-city'))T.push(call('a_fw','nn_save_my_address',{p_kind:'forwarding',p:addr('fw-1','fw-2','fw-city',val('fw-reg'),'fw-zip','fw-co')}));
+   else if(fw==='none')T.push(call('a_fw','nn_save_my_address',{p_kind:'forwarding',p:null}))}
+  if(val('st-ecn'))T.push(call('a_ec','nn_save_my_address',{p_kind:'emergency_contact',p:{contact_name:val('st-ecn'),contact_phone:e164('st-ecc','st-ect')}}));
+  // other names
+  T.push(call('al','nn_set_my_aliases',{p_names:[...new Set(rows('#al-list input').map(e=>e.value.trim().replace(/\s+/g,' ')).filter(v=>v.split(' ').length>=2))].slice(0,10)}));
+  // family: onboarding rows + portal invites, deduped, within plan limits (1 spouse/partner, 2 adults)
+  {const H=[],seen=new Set(),add=h=>{const k=(h.first_name+' '+h.last_name).toLowerCase();if(!h.first_name||!h.last_name||seen.has(k))return;seen.add(k);H.push(h)};
+   if(chk('adl-yes'))rows('#adl-list .adl').forEach(r=>{const i=r.id.slice(4);add({relationship:/Spouse/.test(val('adl-r'+i))?'spouse':'other_adult',first_name:val('adl-f'+i),last_name:val('adl-l'+i),email:nz(val('adl-e'+i))})});
+   if(chk('kids-yes'))rows('#kids-list .kid').forEach(r=>{const i=r.id.slice(4);if(val('kid-d'+i))add({relationship:'child',first_name:val('kid-f'+i),last_name:val('kid-l'+i),date_of_birth:val('kid-d'+i)})});
+   (window.nnPeople?.get()||[]).forEach(x=>add({relationship:x.rel==='spouse'?'spouse':x.rel==='child'?'child':'other_adult',first_name:x.f,last_name:x.l}));
+   let sp=0,ad=0;const ok=H.filter(h=>{if(h.relationship==='child')return !!h.date_of_birth;if(h.relationship==='spouse'){if(sp++)h.relationship='other_adult'}return ad++<2});
+   ok.forEach(h=>{const id=IDS.hh[hk(h)];if(id)h.id=id});T.push(call('hh','nn_set_my_household',{p:ok}).then(r=>r&&keep('hh',r.data)))}
+  // businesses
+  {const TY={LLC:'llc',Corporation:'corporation',Partnership:'partnership',Trust:'trust',Estate:'estate'},E=[];
+   if(chk('biz-yes')&&val('biz-name')){const nw=chk('biz-new'),fs=nw?'FL':st2(val('biz-st'));E.push({type:TY[val('biz-type')]||'other',legal_name:val('biz-name'),purpose:nz(val('biz-purpose')),phone_e164:e164('biz-cc','biz-tel'),formation_state:fs,formation_county:nz(val('biz-county')),will_form_in_fl:nw,wants_registered_agent:rad('biz-ra')!=='none'&&fs==='FL'})}
+   if(chk('biz-yes'))rows('#bx-list .bx').forEach(r=>{const i=r.id.slice(3),sv=val('bx-s'+i);if(val('bx-n'+i))E.push({type:TY[val('bx-t'+i)]||'other',legal_name:val('bx-n'+i),purpose:nz(val('bx-p'+i)),will_form_in_fl:sv==='new',formation_state:sv==='new'?'FL':st2(sv),wants_registered_agent:false})});
+   (window.nnBiz?.get()||[]).forEach(t=>{const m=/^([^:]+):\s*(.+)$/.exec(t);if(m&&!E.some(e=>e.legal_name===m[2]))E.push({type:TY[m[1]]||'other',legal_name:m[2],wants_registered_agent:false})});
+   const E2=E.slice(0,10);E2.forEach(e=>{const id=IDS.ent[ek(e)];if(id)e.id=id});T.push(call('ent','nn_set_my_entities',{p:E2}).then(r=>r&&keep('ent',r.data)))}
+  // vehicles
+  {const V=window.VEH||[],ids=[...document.querySelectorAll('#v-card input,#v-card select')].map(e=>e.id||e.name),TYP={car:'car',moto:'motorcycle',rv:'rv_trailer',boat:'boat'};
+   for(const x of V){if(!x.snap)continue;const els=[...document.querySelectorAll('#v-card input,#v-card select')],o={};els.forEach((e,i)=>{const k=e.type==='radio'?(x.snap[i]?e.name:null):e.id;if(!k)return;o[k]=e.type==='radio'?e.value:e.type==='checkbox'?x.snap[i]:x.snap[i]});
+    const wa={};for(const[k,v]of Object.entries(o))if(!/^v-(2?dl|lacct)$/.test(k))wa[k]=v;
+    const p={type:TYP[o['v-type']]||'car',make:nz(o['v-make']||''),model:nz(o['v-model']||''),year:parseInt(o['v-year'],10)||null,color:nz(o['v-c1']||''),color2:nz(o['v-c2']||''),vin_or_hin:nz(o['v-vin']||''),title_number:nz(o['v-title']||''),title_kind:o['v-tt']||null,prior_state:st2(o['v-prev']),has_lien:o['v-nolien']===false,odometer:parseInt(String(o['v-odo']||'').replace(/\D/g,''),10)||null,wizard_answers:wa};
+    if(x.sid)p.id=x.sid;const j=JSON.stringify(p);if(x.sent===j)continue;
+    const r=await sb().rpc('nn_save_my_vehicle',{p});if(r.error){console.warn('vehicle',r.error.message);continue}x.sid=r.data||x.sid;x.sent=j}
+   const alive=new Set(V.map(x=>x.sid).filter(Boolean));for(const sid of (window.nnVehGone||[]))if(!alive.has(sid))sb().rpc('nn_delete_my_vehicle',{p_id:sid}).then(r=>{if(r.error)console.warn('vehicle delete',r.error.message)});window.nnVehGone=[]}
+  // to-do ticks (only tasks staff created exist on the server)
+  {const td=window.nnTd?.get()||[],codes=window.nnTdCodes||[];td.forEach((t,i)=>{if(codes[i])T.push(call('td'+i,'nn_set_my_task_done',{p_code:codes[i],p_done:!!t.done}))})}
+  await Promise.allSettled(T)};
  const newer=(a,b)=>!a?b:!b?a:(a.at||0)>=(b.at||0)?a:b;
- const load=async()=>{let cloud=null;try{const{data}=await sb().auth.getUser();const u=data&&data.user;if(u){uid=u.id;cloud=u.user_metadata&&u.user_metadata.nn_draft||null}}catch(e){}
+ const load=async()=>{let cloud=null,old=null;try{const{data}=await sb().auth.getUser();const u=data&&data.user;if(u){uid=u.id;old=u.user_metadata&&u.user_metadata.nn_draft||null;
+   const r=await sb().rpc('nn_get_my_account');if(r.error)console.warn('account load',r.error.message);const a=r.data||{};acct=a;keep('hh',a.household);keep('ent',a.entities);
+   if(a.draft&&typeof a.draft==='object'&&a.draft.v){cloud=a.draft;if(!cloud.at&&a.draft_updated_at)cloud.at=Date.parse(a.draft_updated_at)}
+   if(old){cloud=newer(cloud,old);sb().auth.updateUser({data:{nn_draft:null}}).catch(()=>{})}}}catch(e){}
   const mine=readLocal(key()),guest=uid?readLocal('nn-draft:guest'):null;const d=newer(newer(cloud,mine),guest);
   apply(d);ready=true;if(d&&uid){try{localStorage.setItem(key(),JSON.stringify(d));localStorage.removeItem('nn-draft:guest')}catch(e){}if(d!==cloud)save()}};
  document.addEventListener('input',e=>{if(e.target.closest&&AREAS.some(a=>e.target.closest(a)))save()});
  document.addEventListener('change',e=>{if(e.target.closest&&AREAS.some(a=>e.target.closest(a)))save()});
  ['ob-form','ptview'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>setTimeout(save,80)));
  $('ob-form').addEventListener('submit',()=>setTimeout(save,50));
- window.nnDraft={save,load,step:()=>obStep,clear:()=>{try{localStorage.removeItem(key())}catch(e){}}};
+ window.nnDraft={save,load,sync:syncNow,acct:()=>acct,step:()=>obStep,clear:()=>{try{localStorage.removeItem(key())}catch(e){}}};
  if(sb())sb().auth.onAuthStateChange((ev,ss)=>{if(ev==='SIGNED_IN'&&ss&&ss.user&&ss.user.id!==uid)setTimeout(load,0);if(ev==='SIGNED_OUT'&&uid){uid=null;ready=false;setTimeout(()=>location.reload(),150)}});
  setTimeout(load,0)}
 }
