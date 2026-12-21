@@ -653,6 +653,7 @@ body.portal .ic-btn{display:grid}
 .tip-t{display:none;position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,80vw);background:#fffdf3;border:1.5px solid #f2d200;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;font-style:normal;color:var(--ink,#1b2a2f);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .tip-t::before{content:"";position:absolute;top:-8px;left:22px;width:12px;height:12px;background:#fffdf3;border-left:1.5px solid #f2d200;border-top:1.5px solid #f2d200;transform:rotate(45deg)}
 .tip:hover .tip-t,.tip-b:focus-visible+.tip-t,.tip.on .tip-t{display:block}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ind);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ins-med{margin-top:18px;background:#e8f3f3;border-radius:12px;padding:12px 16px}.ins-med summary{font-weight:600;cursor:pointer}.ins-med ul{padding-left:20px;display:grid;gap:8px}
 .fin-ck{display:grid;gap:10px;margin-top:20px}.fin-ck label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0}.fin-ck input{margin-top:4px}
 #pv-address .pl-tog{margin:0 0 20px}
@@ -2071,6 +2072,30 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
           <p class="note" id="nopt-note" role="status" style="margin:8px 0 0"></p>
         </div>
       </div>
+      <div class="mb-back" id="dlm" hidden>
+        <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="dlm-h" style="max-width:620px;position:relative">
+          <button type="button" class="nf-x" id="dlm-x" aria-label="Close">×</button>
+          <p class="ob-n" style="margin:0 0 6px">Recommended</p>
+          <h2 id="dlm-h" style="margin-top:0">Get your Florida driver’s license</h2>
+          <p>New Florida residents switch their license in person at a county tax collector’s office. Book an appointment first, then bring <b>originals</b> of these documents.</p>
+          <h3 style="margin:18px 0 8px">Gather your documents</h3>
+          <ul class="fwd-l">
+            <li><b>Proof of identity:</b> a U.S. birth certificate (issued by a health department, not a hospital), a valid U.S. passport or passport card, a Consular Report of Birth Abroad, or a Certificate of Naturalization or Citizenship.</li>
+            <li><b>Proof of your Social Security number:</b> your Social Security card, a W-2, a pay stub, an SSA-1099 or any 1099. It must show your full name and full number.</li>
+            <li><b>First proof of address:</b> your Ninja Nomad proof-of-address letter, filled in with your details. <button type="button" class="lnk" id="dl-letter">Download your letter</button>. It’s dated the day you download it, so get a fresh one shortly before your visit.</li>
+            <li><b>Second proof of address:</b> one more document from <a href="https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/u-s-citizen/" target="_blank" rel="noopener">the state’s list</a> that shows your Florida residential address. The easiest are usually a bank statement, pay stub, phone bill or insurance card. Printouts are fine, so it doesn’t have to arrive by mail.
+              <ul class="fwd-l" style="margin-top:10px"><li><b>Think ahead:</b> bank and card statements often print your <i>mailing</i> address. To get one that shows your residential address, give your bank only your residential address until a statement is issued, then add your mailing address. Going paperless helps.</li></ul></li>
+            <li><b>Your current out-of-state license.</b> Florida takes it when it issues your new one. If your name has changed, also bring the original or a certified copy of your marriage certificate, divorce decree or court order.</li>
+          </ul>
+          <p class="ad-wait" style="margin-top:16px">Most offices accept our letter as one proof of address, but each office decides. To be safe, bring an extra proof from the state’s list. You don’t need your Declaration of Domicile to get your license. They’re separate steps.</p>
+          <p><a href="https://www.flhsmv.gov/locations/hillsborough/" target="_blank" rel="noopener">Find a Hillsborough County office and book an appointment</a>. You can register your vehicle and to vote on the same visit.</p>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-weight:400"><input type="checkbox" id="dl-done" style="margin-top:4px"> <span>I have my Florida driver’s license</span></label>
+          <p class="note" id="dl-msg" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+          <div style="display:grid;gap:10px;margin-top:14px;max-width:360px;margin-inline:auto">
+            <button type="button" class="btn" id="dlm-ok">Done</button>
+          </div>
+        </div>
+      </div>
       <div class="mb-back" id="insm" hidden>
         <div class="mb-box" role="dialog" aria-modal="true" aria-labelledby="insm-h" style="max-width:600px;position:relative">
           <button type="button" class="nf-x" id="insm-x" aria-label="Close">×</button>
@@ -3117,7 +3142,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  window.tdSet=(i,note)=>{st[i].note=note;draw()};window.tdDone=i=>{st[i].done=true;draw()};window.nnTdCodes=TD.map(t=>t[4]);window.nnTd={get:()=>st.map(x=>({done:!!x.done,note:x.note||''})),set:a=>{if(!Array.isArray(a))return;if(a.length===TD.length-1){a=a.slice();a.splice(2,0,{done:false,note:''})}a.forEach((x,i)=>{if(st[i])Object.assign(st[i],x)});draw()}};
  $('td-list').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i].done=e.target.checked;draw()});
  $('td-list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=TD[+b.dataset.a][4];$('td-msg').textContent='';
-  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='dod')return window.dodOpen();if(k==='bank'||k==='ties')return window.finOpen();if(k==='ins')return window.insOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
+  if(k==='f1583'){$('f-card').scrollIntoView?.({behavior:'smooth'});return}if(k==='fwd')return window.fwdOpen();if(k==='rmail')return window.rmpOpen();if(k==='dod')return window.dodOpen();if(k==='bank'||k==='ties')return window.finOpen();if(k==='ins')return window.insOpen();if(k==='dl')return window.dlOpen();if(k==='veh')return window.ptGo('vehicles');if(k==='irs')return window.ptGo('docs');$('td-msg').textContent=MSG[k]});
  $('pt-chk').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=[...li.parentNode.children].indexOf(li);window.ptGo('todo');$('pt-side').classList.remove('open');
   const c=$('td-'+i);c?.scrollIntoView?.({behavior:'smooth'});c?.classList.add('hl');setTimeout(()=>c?.classList.remove('hl'),1600)});
  $('f-review').addEventListener('click',()=>{$('f-notnote').textContent='Preview: your filled-in Form 1583 opens here.'});
@@ -3136,7 +3161,7 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
  $('npv-pre').addEventListener('click',()=>{$('npv-note').textContent='Preview: the full prefilled PDF opens here.'});
  $('npv-go').addEventListener('click',()=>{$('npv').hidden=true;window.nfOK=true;$('f-next').click()});
  $('nfee-in').addEventListener('click',()=>{$('nfee').hidden=true;const r=document.querySelector('[name=f-not][value=person]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));$('f-walk-in').scrollIntoView?.({behavior:'smooth'})});
- ['npv','nfee','nopt','fwd','rmp','dodm','finm','insm'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
+ ['npv','nfee','nopt','fwd','rmp','dodm','finm','insm','dlm'].forEach(id=>document.querySelector('.pt-body').appendChild($(id)));
  {const md=(id,f)=>{const c=()=>{$(id).hidden=true;f?.focus?.()};$(id+'-x').addEventListener('click',c);$(id).addEventListener('click',e=>{if(e.target.id===id)c()});$(id).addEventListener('keydown',e=>{if(e.key==='Escape')c()});return c};
   const noC=md('nopt');$('f-opt').addEventListener('click',()=>{$('nopt-note').textContent='';$('nopt').hidden=false;$('nopt-go').focus()});
   $('nopt-go').addEventListener('click',()=>{$('nopt').hidden=true;$('nfee').hidden=false;$('nfee-ok').focus()});
@@ -3149,6 +3174,36 @@ $('done-go').addEventListener('click',()=>{location.hash='portal'});
   {const c=md('rmp');window.rmpOpen=()=>{$('rmp').hidden=false;$('rmp-ok').focus()};
    $('rmp-ok').addEventListener('click',()=>{c();window.tdDone?.(2);window.tdSet?.(2,'Read. Important mail only at your home address.')});
    $('rmp-addr').addEventListener('click',()=>{c();window.ptGo('address')})}
+  {const c=md('dlm'),I=window.nnTdCodes.indexOf('dl'),m=t=>{$('dl-msg').textContent=t};
+   window.dlOpen=()=>{$('dl-done').checked=!!window.nnTd.get()[I].done;m('');$('dlm').hidden=false;$('dlm-ok').focus()};
+   $('dl-done').addEventListener('change',e=>{const t=window.nnTd.get(),on=e.target.checked;t[I]={done:on,note:on?'License done.':''};window.nnTd.set(t)});
+   $('dlm-ok').addEventListener('click',c);
+   const val=id=>(document.getElementById(id)?.value||'').trim();
+   const nm=()=>{const g=k=>val('st-'+k)||val('me-'+k);return[g('first'),g('mid'),g('last')].filter(Boolean).join(' ')};
+   const long=d=>d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+   window.nnLetter=async()=>{
+    const first=val('st-first')||val('me-first'),last=val('st-last')||val('me-last');
+    if(!first||!last){m('Please add your legal first and last name in Settings first, so your letter shows your name.');return null}
+    const w=window.open('','_blank');
+    let tpl=null;try{const r=await fetch('proof-of-address-letter.html',{cache:'no-store'});if(r.ok)tpl=await r.text()}catch(e){}
+    if(!tpl){w?.close();m('Sorry, the letter didn\u2019t load. Please try again in a moment.');return null}
+    const d=new DOMParser().parseFromString(tpl,'text/html'),F=(k,v,h)=>d.querySelectorAll(`[data-field="${k}"]`).forEach(e=>h?e.innerHTML=v:e.textContent=v);
+    const a=window.nnDraft?.acct?.()||{},mb=a.member||{},sub=a.subscription||null,live=!!sub&&['active','trialing'].includes(sub.status);
+    const now=new Date(),no=mb.member_no?String(mb.member_no):'',end=sub&&(sub.commitment_ends_at||sub.current_period_end);
+    F('letter_date',long(now));F('letter_ref','NN-'+now.toISOString().slice(0,10).replace(/-/g,'')+'-'+(no||'PREVIEW'));
+    F('member_name',nm());F('member_id',no?'NN-'+no:'Issued when your membership starts');
+    F('residential_address','1234 Example Street, Unit B<br>Tampa, FL 33600',1);
+    F('contract_end',end?new Date(end).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}):'End of your 12-month term');
+    d.title='Ninja Nomad proof of address \u00b7 '+nm();
+    const st=d.createElement('style');st.textContent='.nn-bar{position:sticky;top:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:#0d3b47;color:#fff;font:600 14px Inter,Arial,sans-serif}.nn-bar button{font:inherit;background:#d9502c;color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}.nn-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 64pt Inter,Arial,sans-serif;color:rgba(217,80,44,.16);transform:rotate(-30deg);z-index:5;text-align:center}@media print{.nn-bar{display:none}}';d.head.append(st);
+    const bar=d.createElement('div');bar.className='nn-bar';bar.innerHTML=(live?'Your letter is ready.':'Preview only. Your letter becomes valid once your membership is active.')+' <button type="button" onclick="print()">Print or save as PDF</button>';d.body.prepend(bar);
+    if(!live){const wm=d.createElement('div');wm.className='nn-wm';wm.textContent='SAMPLE \u00b7 NOT VALID';d.querySelector('.page').append(wm)}
+    const html='<!DOCTYPE html>'+d.documentElement.outerHTML;
+    if(w&&!w.closed){w.document.open();w.document.write(html);w.document.close()}
+    else{const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),x=document.createElement('a');x.href=u;x.download='ninja-nomad-proof-of-address.html';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    m(live?'Your letter opened in a new tab. Use \u201cPrint or save as PDF\u201d to keep a copy.':'A preview opened in a new tab. It\u2019s marked as a sample until your membership is active.');
+    return html};
+   $('dl-letter').addEventListener('click',()=>window.nnLetter())}
   {const c=md('insm'),I=window.nnTdCodes.indexOf('ins'),m=t=>{$('ins-msg').textContent=t};
    window.insOpen=()=>{$('ins-done').checked=!!window.nnTd.get()[I].done;m('');$('insm').hidden=false;$('insm-ok').focus()};
    $('ins-call').addEventListener('click',e=>{e.preventDefault();m('Preview: our booking calendar opens here. Until then, message us on WhatsApp or email info@ninjanomad.co to set up a call.')});
