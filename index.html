@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if((new URLSearchParams(location.search).get('lang')||localStorage.getItem('nn-lang'))==='es')document.documentElement.classList.add('nn-wait')}catch(e){}</script>
 <script>
 /* Sign-in links (Google, email confirm) arrive with login tokens in the address. Take them out
    of the address bar and browser history before the page even draws; nnAuth reads them from memory. */
@@ -648,6 +649,20 @@ body.portal .ic-btn{display:grid}
 .np-file{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:.9em;flex-wrap:wrap}
 .f-biz{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .st-tabs{margin:0 0 18px}
+html.nn-wait body{opacity:0}
+.lang-sw{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ind);font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(13,59,71,.16)}
+.lang-sw:hover{background:var(--bg)}.lang-sw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media print{.lang-sw,.lang-mini{display:none}}
+body.onboard #lang-sw,body.portal #lang-sw{display:none}
+.top-r{display:inline-flex;align-items:center;gap:8px}
+.lang-mini{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ind);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lang-mini:hover{background:var(--bg)}.lang-mini:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ob-top .lang-mini{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.pt-top .lang-mini{margin-left:auto}.pt-top .lang-mini+.pt-out{margin-left:0}
+.lang-mini,.ob-out{white-space:nowrap}.ob-top .logo{white-space:nowrap}
+@media(max-width:520px){.lang-mini{padding:0 10px;gap:5px;font-size:13px}.ob-top .ob-out,.pt-top .ob-out{padding:0 12px;font-size:14px}.ob-top{gap:10px}.top-r{gap:6px}}
+@media(max-width:380px){.lang-mini svg{display:none}}
+@media(max-width:520px){.pt-top:has(#pt-fbadge:not([hidden])) #pt-crumb{display:none}.pt-top .fm-badge{margin-left:0}}
 .tip{position:relative;display:inline}
 .tip-b{background:none;border:0;padding:0;font:inherit;font-style:italic;color:var(--ind);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .tip-t{display:none;position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,80vw);background:#fffdf3;border:1.5px solid #f2d200;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;font-style:normal;color:var(--ink,#1b2a2f);box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -1459,7 +1474,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
 </div></section>
 
 <section id="obview" aria-label="Member sign-up">
-  <header class="ob-top"><span id="ob-logo" class="logo"></span><button type="button" class="ob-out" id="ob-out">Sign out</button></header>
+  <header class="ob-top"><span id="ob-logo" class="logo"></span><span class="top-r"><button type="button" class="lang-mini" data-lang-sw translate="no" lang="es" aria-label="Cambiar a español"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Español</span></button><button type="button" class="ob-out" id="ob-out">Sign out</button></span></header>
   <div class="ob-bar" aria-hidden="true"><i id="ob-fill"></i></div>
   <div class="ob-main">
     <form id="ob-form" novalidate>
@@ -1781,7 +1796,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
     <div class="pt-chk"><h3>Your checklist</h3><ol id="pt-chk"></ol></div>
   </aside>
   <div class="pt-main">
-    <header class="pt-top"><span class="mute" id="pt-crumb">To-do</span><span class="fm-badge" id="pt-fbadge" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><span id="pt-fno" class="fm-l">Founding Member #1 of 10</span><span id="pt-fno2" class="fm-s">Founder #1</span></span><button type="button" class="ob-out pt-out" id="pt-out">Log out</button></header>
+    <header class="pt-top"><span class="mute" id="pt-crumb">To-do</span><span class="fm-badge" id="pt-fbadge" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg><span id="pt-fno" class="fm-l">Founding Member #1 of 10</span><span id="pt-fno2" class="fm-s">Founder #1</span></span><button type="button" class="lang-mini" data-lang-sw translate="no" lang="es" aria-label="Cambiar a español"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Español</span></button><button type="button" class="ob-out pt-out" id="pt-out">Log out</button></header>
     <div class="pt-body">
      <div id="pv-todo">
       <p class="ob-n" style="text-align:center" id="f-n">Form 1583 · Step 1 of 6</p>
@@ -2050,7 +2065,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
             <div class="np-c" style="margin-top:12px"><b>Want to use your phone for the call?</b><span>Scan the QR code on this page to set up audio and video on your phone and sign there.</span><div class="np-qr" aria-hidden="true"></div></div>
           </div>
           <div class="np-docw">
-            <div class="np-doc" id="npv-doc"></div>
+            <div class="np-doc" id="npv-doc" data-noi18n></div>
             <div class="np-file"><span>📄 Form-1583-prefilled.pdf</span><button type="button" class="btn ghost" id="npv-pre">Preview document</button></div>
             <p class="note" id="npv-note" role="status" style="margin:6px 0 0"></p>
           </div>
@@ -2454,7 +2469,7 @@ input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padd
   <a class="logo" href="#top" style="color:#fff"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#fbe3c8"/><path d="M30 10 L44.5 16.5 L49.5 31 L46.5 44.5 L40 51 H20 L13.5 44.5 L10.5 31 L15.5 16.5z" fill="#141d3a"/><path d="M30 10 L44.5 16.5 L38.5 23 L30 20.5z" fill="#26346a"/><path d="M13 28.5 L47 28.5 L43.5 37.5 L16.5 37.5z" fill="#f3d2b8"/><path d="M16 30 L28.6 33.4 L27.6 35.6 L18.6 35z M44 30 L31.4 33.4 L32.4 35.6 L41.4 35z" fill="#141d3a"/><path d="M21.5 33.6 L25 34.5 L22.4 34.9z M38.5 33.6 L35 34.5 L37.6 34.9z" fill="#e8452c"/><path d="M10.5 23.5 L49.5 20 L50 24.6 L11 28z" fill="#e8452c"/><path d="M48 21 L62.5 10.5 L55.5 21.8z" fill="#e8452c"/><path d="M48.5 24.5 L63.5 27.8 L52 28.4z" fill="#c63a22"/><path d="M24 44 L36 44 L30 47.5z" fill="#0b1126"/></svg> Ninja Nomad</a>
   <p>Ninja Nomad provides a residential address, domicile paperwork support and mail services. We are not a law firm, tax advisor or financial advisor, and nothing on this site is legal or tax advice. Results vary, and your former state may apply its own residency tests. Our CPA and attorney partners are independent firms.</p>
   <p>Questions? <a href="mailto:info@ninjanomad.co">info@ninjanomad.co</a></p>
-  <p>© 2026 Ninja Nomad · Tampa Bay area, Florida · <a href="#legal-privacy">Privacy</a> · <a href="#legal-terms">Terms</a></p>
+  <p>© 2026 Ninja Nomad · Tampa Bay area, Florida · <a href="#legal-privacy">Privacy</a> · <a href="#legal-terms">Terms</a> · <a href="#" data-lang-sw translate="no" lang="es" aria-label="Cambiar a español"><span>Español</span></a></p>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
@@ -2631,10 +2646,10 @@ const CLAIMED=0; // update as founding spots are taken (0-10)
 let hcat=-1;
 $('hcats').innerHTML=['All',...HELP.map(c=>c[0])].map((c,i)=>`<button type="button" data-i="${i-1}"${i==0?' class="on"':''}>${c}</button>`).join('');
 function drawHelp(){
- const q=$('hq').value.trim().toLowerCase();let n=0;
+ const fold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const q=fold($('hq').value.trim());let n=0;const es=window.nnI18n&&nnI18n.lang==='es';const esT=h=>h.split(/<\/?(?:p|div|li|ul|ol|table|thead|tbody|tr|td|th)\b[^>]*>/).map(x=>nnI18n.t(x)).join(' ');
  $('hlist').innerHTML=HELP.map((c,ci)=>{
   if(hcat>=0&&hcat!=ci)return'';
-  const arts=c[1].filter(a=>!q||(a[0]+' '+a[1].replace(/<[^>]+>/g,' ')).toLowerCase().includes(q));n+=arts.length;
+  const arts=c[1].filter(a=>!q||fold(a[0]+' '+a[1].replace(/<[^>]+>/g,' ')+(es?' '+nnI18n.t(a[0])+' '+esT(a[1]).replace(/<[^>]+>/g,' '):'')).includes(q));n+=arts.length;
   return arts.length?`<div class="hcat"><h3>${c[0]}</h3>${arts.map(a=>`<details data-t="${a[0].replace(/"/g,'&quot;')}"${q?' open':''}><summary>${a[0]}</summary><div class="ans">${/^<(p|div)/.test(a[1])?a[1]:'<p>'+a[1]+'</p>'}</div></details>`).join('')}</div>`:'';
  }).join('');
  $('hempty').style.display=n?'none':'block';
@@ -3409,5 +3424,66 @@ tsInit();setTerm(1);
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<button type="button" class="lang-sw" id="lang-sw" data-lang-sw translate="no" lang="es" aria-label="Cambiar a español"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Español</span></button>
+<script>
+/* Language switch: English is the source text. Spanish comes from es.js (window.NN_ES), loaded on first use.
+   Only displayed text and labels change; input values, radio/option values and saved answers never do.
+   Anything inside [data-noi18n] (official forms, letters, form previews) stays in English. */
+window.nnI18n=(()=>{
+ const INL=new Set(['B','STRONG','I','EM','A','SPAN','BR','SMALL','CODE','U','SUP','SUB','ABBR','MARK','TIME']);
+ const SKIP=new Set(['SCRIPT','STYLE','NOSCRIPT','SVG','TEXTAREA','INPUT','CODE','TEMPLATE','IFRAME']);
+ const ATTR=['placeholder','aria-label','title','alt'];
+ const norm=s=>s.replace(/\s+/g,' ').trim();
+ let lang='en',D=null,P=[],obs=null,busy=false;
+ const orig=new Map(); /* node -> {k:'h'|'t'|attr, en, es} */
+ const look=k=>{if(!k||!D)return null;if(Object.prototype.hasOwnProperty.call(D,k))return D[k];
+  for(const [re,to] of P){if(re.test(k))return k.replace(re,to).replace(/⟦(.*?)⟧/g,(m,x)=>Object.prototype.hasOwnProperty.call(D,x)?D[x]:x)}return null};
+ const noI=el=>el.closest&&el.closest('[data-noi18n],[translate="no"]');
+ const hasData=n=>[n,...n.querySelectorAll('*')].some(e=>[...e.attributes].some(a=>a.name.startsWith('data-')&&a.name!=='data-help'));
+ const leaf=el=>{let txt=false;for(const n of el.childNodes){if(n.nodeType===3){if(n.nodeValue.trim())txt=true}else if(n.nodeType===1){if(!INL.has(n.tagName)||n.id||n.querySelector('[id],input,select,textarea,button')||hasData(n))return false;if(n.textContent.trim())txt=true}}return txt};
+ const keys=new Set();let collecting=false;
+ const doAttrs=el=>{for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(!v)continue;const k=norm(v);if(collecting){keys.add(k);continue}
+   const t=look(k);if(t!=null&&t!==v){orig.set(el.getAttributeNode(a),{k:a,el,en:v,es:t});el.setAttribute(a,t)}}};
+ const walk=el=>{
+  if(el.nodeType!==1||el.hasAttribute('data-noi18n')||el.getAttribute('translate')==='no')return;
+  const tg=el.tagName.toUpperCase();if(tg!=='SCRIPT'&&tg!=='STYLE')doAttrs(el);if(SKIP.has(tg))return;
+  if(el.tagName==='OPTION'){const k=norm(el.textContent);if(collecting){keys.add(k);return}const t=look(k);if(t!=null){if(!el.hasAttribute('value'))el.setAttribute('value',el.value);orig.set(el,{k:'t',en:el.textContent,es:t});el.textContent=t}return}
+  if(leaf(el)){const h=el.innerHTML,k=norm(h);if(collecting){keys.add(k);return}const t=look(k);if(t!=null&&norm(t)!==k){orig.set(el,{k:'h',en:h,es:t});el.innerHTML=t;return}}
+  for(const n of [...el.childNodes]){
+   if(n.nodeType===3){const v=n.nodeValue,k=norm(v);if(!k||!/[A-Za-z]/.test(k))continue;if(collecting){keys.add(k);continue}const t=look(k);
+    if(t!=null&&t!==k){const lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0],nv=lead+t+tail;orig.set(n,{k:'t',en:v,es:nv});n.nodeValue=nv}}
+   else if(n.nodeType===1)walk(n)}};
+ const apply=root=>{if(lang!=='es'||!D)return;busy=true;try{walk(root||document.body);if(!root){const t=look(norm(document.title));if(t)document.title=t}}finally{busy=false}};
+ const restore=()=>{busy=true;for(const [n,o] of orig){try{
+   if(o.k==='h'){if(n.innerHTML===o.es)n.innerHTML=o.en}
+   else if(o.k==='t'){if(n.nodeType===3){if(n.nodeValue===o.es)n.nodeValue=o.en}else if(n.textContent===o.es)n.textContent=o.en}
+   else if(o.el.getAttribute(o.k)===o.es)o.el.setAttribute(o.k,o.en)}catch(e){}}
+  orig.clear();busy=false};
+ let q=new Set(),sch=false;
+ const flush=()=>{sch=false;const list=[...q];q.clear();for(const el of list)if(el.isConnected&&!noI(el))apply(el)};
+ const watch=on=>{if(obs){obs.disconnect();obs=null}if(!on)return;
+  obs=new MutationObserver(ms=>{if(busy)return;for(const m of ms){let t=m.type==='childList'||m.type==='characterData'?m.target:m.target;if(t.nodeType===3)t=t.parentNode;if(t&&t.nodeType===1)q.add(t)}
+   if(!sch&&q.size){sch=true;queueMicrotask(flush)}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR})};
+ const load=()=>new Promise((res,rej)=>{if(window.NN_ES)return res();const s=document.createElement('script');s.src='es.js?v=4';s.onload=()=>window.NN_ES?res():rej();s.onerror=rej;document.head.append(s)});
+ const ui=()=>{document.documentElement.lang=lang;document.querySelectorAll('[data-lang-sw]').forEach(b=>{b.querySelector('span').textContent=lang==='es'?'English':'Español';b.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');b.setAttribute('lang',lang==='es'?'en':'es')})};
+ const set=async l=>{l=l==='es'?'es':'en';try{localStorage.setItem('nn-lang',l)}catch(e){}
+  if(l==='es'){try{await load()}catch(e){return false}D=window.NN_ES.d||{};P=(window.NN_ES.p||[]).map(([a,b])=>[new RegExp(a),b]);lang='es';apply();watch(true)}
+  else{watch(false);lang='en';restore()}
+  ui();document.dispatchEvent(new CustomEvent('nn:lang',{detail:l}));return true};
+ const t=(s,en)=>{if(lang!=='es')return en!=null?en:s;const r=look(norm(s));return r!=null?r:(en!=null?en:s)};
+ const collect=root=>{collecting=true;keys.clear();try{walk(root||document.body);for(const el of (root||document.body).querySelectorAll('*'))doAttrs(el)}finally{collecting=false}return [...keys]};
+ return{set,t,apply,collect,get lang(){return lang},toggle:()=>set(lang==='es'?'en':'es')};
+})();
+</script>
+<script>
+{const sw=document.getElementById('lang-sw'),bn=document.getElementById('bn');
+ const pos=()=>{let h=0;if(bn&&!bn.hidden){const r=bn.getBoundingClientRect();if(r.height>0&&getComputedStyle(bn).display!=='none')h=r.height}sw.style.bottom=(h+16)+'px'};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang-sw]');if(!b)return;e.preventDefault();nnI18n.toggle()});
+ addEventListener('resize',pos);new MutationObserver(pos).observe(bn,{attributes:true,attributeFilter:['hidden','style','class']});new MutationObserver(pos).observe(document.body,{attributes:true,attributeFilter:['class']});addEventListener('hashchange',()=>setTimeout(pos,50));pos();setTimeout(pos,800);setTimeout(pos,2500);
+ let want='en';try{want=new URLSearchParams(location.search).get('lang')||localStorage.getItem('nn-lang')||'en'}catch(e){}
+ const done=()=>document.documentElement.classList.remove('nn-wait');
+ if(want==='es')nnI18n.set('es').finally(done);else done();setTimeout(done,2500)}
+</script>
 </body>
 </html>
